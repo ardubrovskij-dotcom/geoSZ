@@ -207,7 +207,7 @@ def service():
   <div class="card stack-16"><span class="br">01</span><h3 class="h4">Сроки</h3><p class="s">От 1 месяца в зависимости от объёма, сезона и состава изысканий.</p></div>
   <div class="card stack-16"><span class="br">02</span><h3 class="h4">Для расчёта нужно</h3><p class="s">Техническое задание, ситуационный план или координаты, вид и стадия проектирования.</p></div>
   <div class="card stack-16"><span class="br">03</span><h3 class="h4">Оплата</h3><p class="s">Поэтапно по договору. Работаем по 44-ФЗ и 223-ФЗ.</p></div></div>""")}</section>
-<section>{C(sh("Проекты", "Проекты по услуге", "", btn("Все проекты", "outline", href="projects.html")) + f'<div class="g3">{pc}</div>')}</section>
+<section>{C(sh("Проекты", "Проекты по услуге", "", f'<a class="link" href="projects.html">Все проекты {AR}</a>') + f'<div class="g3">{pc}</div>')}</section>
 {request_form()}
 <section>{C(f"""<div class="hidden-block"><div class="flags-row">{flag("FAQ скрыт при запуске")}</div>{sh("FAQ", "Частые вопросы")}<div class="acc">{''.join(f'<div class="acc-i"><h3 class="h4">{q}</h3><span class="pm">+</span></div>' for q in ["Нужна ли экспертиза результатов изысканий?", "Можно ли начать работы зимой?"])}</div></div>""")}</section>'''
     return page("service", n, body)
@@ -232,7 +232,7 @@ def industry():
     <div class="row">{btn("Отправить задачу", "light", href="form.html")}</div></div></div></div></section>
 <section>{C(sh("Задачи заказчиков", "С чем к нам обращаются", "дорожники", flag("Содержание предоставляет / подтверждает заказчик")) + f'<div class="cells c3">{tc}</div>')}</section>
 <section>{C(sh("Услуги", "Подходящие услуги") + f'<div class="g4">{sv}</div>')}</section>
-<section>{C(sh("Проекты", "Проекты отрасли", "", btn("Все проекты отрасли", "outline", href="projects.html")) + f'<div class="g3">{pc}</div>')}</section>
+<section>{C(sh("Проекты", "Проекты отрасли", "", f'<a class="link" href="projects.html">Все проекты отрасли {AR}</a>') + f'<div class="g3">{pc}</div>')}</section>
 <section>{C(f"""<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px"><div class="stack-24" style="position:sticky;top:0;align-self:start">{label("Порядок взаимодействия")}<h2 class="h2">Работаем в регионе — <span class="mute">вам не нужно выезжать</span></h2><p class="t" style="max-width:440px">Знаем местные администрации Северо-Запада и порядок согласований. Все этапы — дистанционно, с отчётами по ходу работ.</p></div>
   <div class="stack-12">{hw}</div></div>""")}</section>
 ''' + request_form()
