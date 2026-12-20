@@ -63,7 +63,7 @@ def company():
     team = "".join(f'<div class="stack-12">{ph("Фото специалиста", "height:340px")}<h3 class="h4">Имя Фамилия</h3><p class="s">{r}</p></div>' for r in
                    ["Генеральный директор", "Руководитель департамента изысканий", "Главный кадастровый инженер", "Руководитель юридического отдела"])
     regions = "".join(f'<div class="region-tile"><span class="s" style="color:var(--ink)">{n}</span><b>{c}</b></div>' for n, c in REGIONS)
-    partners = "".join(f'<div class="logo-ph" style="width:auto">{x}</div>' for x in PARTNERS)
+    partners = "".join(logo(x, "width:auto") for x in PARTNERS)
     body = C(crumbs("Главная", "О компании") + ptitle("Изыскания и землеустройство для инфраструктуры с 2011 года", "«Геосервис» реализует полный спектр работ по территориальному планированию, землеустройству, кадастру, оценке и правовому сопровождению.")) + \
         f'''<section class="tight"><div class="wide">{ph("Фото: офис / команда / работа в поле", "height:620px;border-radius:24px")}</div></section>
 <section>{C(f"""{sh("Чем занимаемся", "Берём на себя весь путь объекта", "от изысканий до регистрации прав")}

@@ -464,3 +464,7 @@ section.tight { padding-top: 64px; }
   .tl-y { font-size: 36px; padding-bottom: 20px; }
   .pcard > :not(.ph), .hp-proj > :not(.ph) { margin-left: 20px; margin-right: 20px; }
 }
+
+/* логотипы партнёров: если файл есть — показываем его вместо подписи */
+.logo-ph img { max-width: 70%; max-height: 48px; object-fit: contain; filter: grayscale(1); opacity: .85; }
+.logo-ph img + span { display: none; }

@@ -470,6 +470,10 @@ section.tight { padding-top: 64px; }
   .pcard > :not(.ph), .hp-proj > :not(.ph) { margin-left: 20px; margin-right: 20px; }
 }
 
+/* логотипы партнёров: если файл есть — показываем его вместо подписи */
+.logo-ph img { max-width: 70%; max-height: 48px; object-fit: contain; filter: grayscale(1); opacity: .85; }
+.logo-ph img + span { display: none; }
+
 .nav-extra { display: none; }
 /* ---------- мобильное меню ---------- */
 .burger { cursor: pointer; }

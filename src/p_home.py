@@ -74,7 +74,7 @@ def home():
   <div class="ind-top"><span class="ind-ico"><svg viewBox="0 0 32 32">{ICONS[i % len(ICONS)]}</svg></span><span class="round-ar">{AR}</span></div>
   <h3 class="h4">{n}</h3><p class="s">{d}</p></a>''' for i, (n, d) in enumerate(INDUSTRIES))
     industries = f'''<section><div class="container">
-  {sh("Отраслевые решения", "Знаем требования вашей отрасли", "и порядок согласований", btn("Выбрать отрасль", "outline", href="industries.html"))}
+  {sh("Отраслевые решения", "Знаем требования вашей отрасли", "и порядок согласований", f'<a class="link" href="industries.html">Выбрать отрасль {AR}</a>')}
   <div class="flags-row">{flag("Список и количество отраслей — на согласовании с заказчиком")}</div>
   <div class="g3">{ind_cards}</div></div></section>'''
 
@@ -99,12 +99,12 @@ def home():
     <h2 class="h2">15 лет сопровождаем инфраструктурные проекты</h2>
     <div class="stack-24"><p class="t">«Геосервис» основан в 2011 году в Санкт-Петербурге. Шесть подразделений закрывают весь путь объекта — от изысканий и документации по планировке до оформления прав и постановки на учёт.</p>
       <p class="t">Кадастровые инженеры со стажем 5–30 лет, собственный парк оборудования для наземной и аэросъёмки, юридическое сопровождение на всех этапах.</p>
-      <div>{btn("О компании", "outline", href="company.html")}</div></div>
+      <div>{f'<a class="link" href="company.html">О компании {AR}</a>'}</div></div>
   </div></div>
   <div class="about-stats">{"".join(f'<div><div class="num">{a}</div><p class="s mt-16">{b}</p></div>' for a, b in stats)}</div>
   {ph("Фото: команда на объекте", "height:420px;margin-top:56px")}
   <div class="mt-56 stack-16"><p class="xs">Партнёры и заказчики</p>
-    <div class="marquee">{"".join(f'<div class="logo-ph">{x}</div>' for x in PARTNERS[:6])}</div></div>
+    <div class="marquee">{"".join(logo(x) for x in PARTNERS[:6])}</div></div>
 </div></section>'''
 
     rv = "".join(f'''<div class="card" style="display:grid;grid-template-columns:150px 1fr;gap:24px">{scan()}
@@ -113,12 +113,12 @@ def home():
     reviews = f'''<section><div class="container">
   {sh("Отзывы", "Отзывы и благодарности", "заказчиков", '<div class="row"><span class="round-ar">←</span><span class="round-ar dark">→</span></div>')}
   <div class="g2">{rv}</div>
-  <div class="between mt-32"><div class="progress" style="width:300px"><i style="width:33%"></i></div>{btn("Все отзывы", "outline", href="reviews.html")}</div></div></section>'''
+  <div class="between mt-32"><div class="progress" style="width:300px"><i style="width:33%"></i></div>{f'<a class="link" href="reviews.html">Все отзывы {AR}</a>'}</div></div></section>'''
 
     lic = "".join(f'<div class="stack-12">{scan()}<p class="s" style="color:var(--ink)">{n}</p></div>' for n in
                   ["Выписка из реестра СРО изыскателей", "Лицензия на геодезическую и картографическую деятельность", "Свидетельство СРО проектировщиков", "Аттестат кадастрового инженера", "Полис страхования ответственности"])
     licenses = f'''<section><div class="container">
-  {sh("Документы", "Лицензии и СРО", "", '<div class="row">' + btn("Запросить для тендера", "dark", href="form.html") + btn("Все документы", "outline", href="licenses.html") + '</div>')}
+  {sh("Документы", "Лицензии и СРО", "", '<div class="row">' + btn("Запросить для тендера", "dark", href="form.html") + f'<a class="link" href="licenses.html">Все документы {AR}</a>' + '</div>')}
   <div class="g5">{lic}</div></div></section>'''
 
     faq_items = "".join(f'<div class="acc-i"><h3 class="h4">{q}</h3><span class="pm">+</span></div>' for q in
