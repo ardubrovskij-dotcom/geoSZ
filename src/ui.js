@@ -52,7 +52,7 @@
   var $ = function (s) { return root.querySelector(s); };
   var layer = $('.cm-layer'), panel = $('.cm-panel'), listEl = $('.cm-list');
   $('.cm-page').textContent = PAGE;
-  if (IS_TOC) { $('.cm-add').style.display = 'none'; $('.cm-clear').style.display = 'none'; $('.cm-page').textContent = 'все страницы'; }
+  if (IS_TOC) { $('.cm-add').style.display = 'none'; $('.cm-clear').textContent = 'Удалить все комментарии'; $('.cm-page').textContent = 'все страницы'; }
 
   var adding = false, openId = null;
   function setAdding(v) { adding = v; document.body.classList.toggle('cm-adding', v); }
@@ -185,7 +185,10 @@
     var txt = out.join('\n') || 'Комментариев нет';
     (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { alert('Скопировано'); }, function () { prompt('Скопируйте текст:', txt); });
   };
-  $('.cm-clear').onclick = function () { if (confirm('Удалить все комментарии на этой странице?')) { setList([]); render(); } };
+  $('.cm-clear').onclick = function () {
+    if (IS_TOC) { if (confirm('Удалить все комментарии на всех страницах? Отменить будет нельзя.')) { saveAll({}); render(); } return; }
+    if (confirm('Удалить все комментарии на этой странице?')) { setList([]); render(); }
+  };
 
   document.addEventListener('keydown', function (e) {
     var tag = (e.target.tagName || '').toLowerCase(); if (tag === 'input' || tag === 'textarea') return;
