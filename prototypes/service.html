@@ -109,7 +109,8 @@ section.tight { padding-top: 64px; }
 .crumbs span:last-child { color: var(--ink); }
 
 /* page title block */
-.ptitle { padding: 48px 0 0; display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: end; }
+.ptitle { padding: 48px 0 0; display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: start; }
+.ptitle > .stack-24 > .t:first-child { padding-top: 10px; }
 .ptitle .t { max-width: 380px; }
 
 /* grids */
@@ -438,6 +439,36 @@ section.tight { padding-top: 64px; }
   .ind-card .ind-top { padding-bottom: 24px; }
 }
 
+/* акцентная часть заголовка — всегда целой строкой */
+.h1 .mute, .h2 .mute { display: block; }
+/* подуслуги в ободке */
+.chip.sm { height: 28px; padding: 0 12px; font-size: 12.5px; background: transparent; }
+/* проекты карточками */
+.pcard, .hp-proj { background: #fff; border-radius: 16px; overflow: hidden; padding-bottom: 28px; display: flex; flex-direction: column; }
+.pcard > :not(.ph), .hp-proj > :not(.ph) { margin-left: 28px; margin-right: 28px; }
+.pcard > .ph, .hp-proj > .ph { border-radius: 0; }
+.hp-proj > .xs { margin-top: 12px; }
+/* таймлайн «Ключевые даты» */
+.tl { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; position: relative; padding-top: 28px; }
+.tl::before { content: ""; position: absolute; left: 0; right: 0; top: 0; border-top: 1px dashed var(--line); }
+.tl-i { position: relative; background: #fff; border-radius: 16px; padding: 28px; min-height: 240px; display: flex; flex-direction: column; gap: 12px; }
+.tl-i::before { content: ""; position: absolute; top: -33px; left: 28px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+.tl-n { font-size: 12px; color: var(--muted); }
+.tl-y { font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; margin-bottom: auto; padding-bottom: 32px; }
+.tl-i.now { background: var(--dark); color: #fff; }
+.tl-i.now .s, .tl-i.now .tl-n { color: rgba(255,255,255,.65); }
+@media (max-width: 1024px) {
+  .tl { grid-template-columns: repeat(2, 1fr); padding-top: 0; }
+  .tl::before, .tl-i::before { display: none; }
+  .tl-i { min-height: 200px; }
+}
+@media (max-width: 640px) {
+  .tl { grid-template-columns: 1fr; }
+  .tl-i { min-height: 0; }
+  .tl-y { font-size: 36px; padding-bottom: 20px; }
+  .pcard > :not(.ph), .hp-proj > :not(.ph) { margin-left: 20px; margin-right: 20px; }
+}
+
 .nav-extra { display: none; }
 /* ---------- мобильное меню ---------- */
 .burger { cursor: pointer; }
@@ -512,12 +543,12 @@ body.cm-adding .cm-root, body.cm-adding .cm-root * { cursor: default !important;
   <nav class="nav"><a href="services.html" class="dd">Услуги</a><a href="industries.html" class="dd">Отрасли</a><a href="projects.html" class="">Проекты</a><a href="company.html" class="dd">О компании</a><a href="contacts.html" class="">Контакты</a><div class="nav-extra"><p class="h4">+7 (812) 456-71-96</p><p class="xs">Пн–Пт, 9:00–18:00</p><a class="btn btn-dark" href="form.html">Отправить задачу<span class="ar">→</span></a></div></nav>
   <div class="hdr-right"><div class="hdr-phone">+7 (812) 456-71-96<small>Пн–Пт, 9:00–18:00</small></div><a class="btn btn-dark btn-sm" href="form.html">Отправить задачу<span class="ar">→</span></a><span class="burger" aria-label="Меню"><i></i><i></i></span></div>
 </header></div>
-<div class="container"><div class="crumbs"><span>Главная</span><span>/</span><span>Услуги</span><span>/</span><span>Инженерные изыскания</span></div></div><section class="tight"><div class="container"><div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
-  <div class="stack-32" style="display:flex;flex-direction:column;justify-content:space-between"><div class="stack-24"><span class="label">Услуга 03</span><h1 class="h1">Инженерные изыскания</h1><div class="dots"><span>Геодезия</span><span>Геология</span><span>Экология</span><span>Гидрометеорология</span></div>
-    <p class="lead">Полный комплекс изысканий для проектирования, строительства и реконструкции — с сопровождением государственной экспертизы.</p></div>
-    <div class="row"><a class="btn btn-dark" href="form.html">Отправить задачу<span class="ar">→</span></a><a class="btn btn-outline" href="#">Рассчитать стоимость<span class="ar">↓</span></a></div>
-    <div class="cells c3" style="border-top:1px solid var(--line)"><div class="cell" style="min-height:0;padding-bottom:0;border-bottom:0"><p class="h4">от 1 мес.</p><p class="xs mt-16">срок</p></div><div class="cell" style="min-height:0;padding-bottom:0;border-bottom:0"><p class="h4">1:500 – 1:25 000</p><p class="xs mt-16">масштаб съёмки</p></div><div class="cell" style="min-height:0;padding-bottom:0;border-bottom:0"><p class="h4">СРО</p><p class="xs mt-16">допуск изыскателей</p></div></div></div>
-  <div class="ph " style="height:640px">Фото: изыскатели на объекте</div></div></div></section>
+<div class="container"><div class="crumbs"><span>Главная</span><span>/</span><span>Услуги</span><span>/</span><span>Инженерные изыскания</span></div></div><section class="tight"><div class="container"><div class="ptitle" style="padding-top:24px;grid-template-columns:1fr 500px">
+  <div class="stack-24"><span class="label">Услуга 03</span><h1 class="h1">Инженерные изыскания</h1><div class="chips"><span class="chip sm">Геодезия</span><span class="chip sm">Геология</span><span class="chip sm">Экология</span><span class="chip sm">Гидрометеорология</span></div></div>
+  <div class="stack-24"><p class="t" style="color:var(--ink)">Полный комплекс изысканий для проектирования, строительства и реконструкции — с сопровождением государственной экспертизы.</p>
+    <div class="row"><a class="btn btn-dark" href="form.html">Отправить задачу<span class="ar">→</span></a><a class="btn btn-outline" href="#">Рассчитать стоимость<span class="ar">↓</span></a></div></div></div>
+  <div class="cells c3 mt-56" style="border-top:1px solid var(--line)"><div class="cell" style="min-height:0;padding-bottom:0;border-bottom:0"><p class="h4">от 1 мес.</p><p class="xs mt-16">срок</p></div><div class="cell" style="min-height:0;padding-bottom:0;border-bottom:0"><p class="h4">1:500 – 1:25 000</p><p class="xs mt-16">масштаб съёмки</p></div><div class="cell" style="min-height:0;padding-bottom:0;border-bottom:0"><p class="h4">СРО</p><p class="xs mt-16">допуск изыскателей</p></div></div></div></section>
+<section class="tight"><div class="wide"><div class="ph " style="height:560px;border-radius:24px">Фото: изыскатели на объекте</div></div></section>
 <section><div class="container"><div class="sh"><div class="sh-label"><span class="label">Задачи и объекты</span></div>
   <div><div class="sh-title"><h2 class="h2" style="max-width:760px">Для чего нужна услуга <span class="mute">и для каких объектов</span></h2></div><p class="t mt-24" style="max-width:640px">Обоснование проектирования, оценка природных и техногенных условий площадки, исходные данные для проектной документации и экспертизы.</p></div></div><div class="cells c4"><div class="cell"><span class="br">01</span><div class="stack-12"><h3 class="h4">Новое строительство</h3><p class="s">Изыскания для проектной документации и экспертизы</p></div></div><div class="cell"><span class="br">02</span><div class="stack-12"><h3 class="h4">Реконструкция</h3><p class="s">Актуализация данных о существующем объекте</p></div></div><div class="cell"><span class="br">03</span><div class="stack-12"><h3 class="h4">Линейные объекты</h3><p class="s">Дороги, ЛЭП, трубопроводы, сети</p></div></div><div class="cell"><span class="br">04</span><div class="stack-12"><h3 class="h4">Площадные объекты</h3><p class="s">Промышленные площадки, комплексы, кварталы</p></div></div></div></div></section>
 <section><div class="container"><div class="sh"><div class="sh-label"><span class="label">Состав и этапы</span></div>

@@ -109,7 +109,8 @@ section.tight { padding-top: 64px; }
 .crumbs span:last-child { color: var(--ink); }
 
 /* page title block */
-.ptitle { padding: 48px 0 0; display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: end; }
+.ptitle { padding: 48px 0 0; display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: start; }
+.ptitle > .stack-24 > .t:first-child { padding-top: 10px; }
 .ptitle .t { max-width: 380px; }
 
 /* grids */
@@ -438,6 +439,36 @@ section.tight { padding-top: 64px; }
   .ind-card .ind-top { padding-bottom: 24px; }
 }
 
+/* акцентная часть заголовка — всегда целой строкой */
+.h1 .mute, .h2 .mute { display: block; }
+/* подуслуги в ободке */
+.chip.sm { height: 28px; padding: 0 12px; font-size: 12.5px; background: transparent; }
+/* проекты карточками */
+.pcard, .hp-proj { background: #fff; border-radius: 16px; overflow: hidden; padding-bottom: 28px; display: flex; flex-direction: column; }
+.pcard > :not(.ph), .hp-proj > :not(.ph) { margin-left: 28px; margin-right: 28px; }
+.pcard > .ph, .hp-proj > .ph { border-radius: 0; }
+.hp-proj > .xs { margin-top: 12px; }
+/* таймлайн «Ключевые даты» */
+.tl { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; position: relative; padding-top: 28px; }
+.tl::before { content: ""; position: absolute; left: 0; right: 0; top: 0; border-top: 1px dashed var(--line); }
+.tl-i { position: relative; background: #fff; border-radius: 16px; padding: 28px; min-height: 240px; display: flex; flex-direction: column; gap: 12px; }
+.tl-i::before { content: ""; position: absolute; top: -33px; left: 28px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+.tl-n { font-size: 12px; color: var(--muted); }
+.tl-y { font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; margin-bottom: auto; padding-bottom: 32px; }
+.tl-i.now { background: var(--dark); color: #fff; }
+.tl-i.now .s, .tl-i.now .tl-n { color: rgba(255,255,255,.65); }
+@media (max-width: 1024px) {
+  .tl { grid-template-columns: repeat(2, 1fr); padding-top: 0; }
+  .tl::before, .tl-i::before { display: none; }
+  .tl-i { min-height: 200px; }
+}
+@media (max-width: 640px) {
+  .tl { grid-template-columns: 1fr; }
+  .tl-i { min-height: 0; }
+  .tl-y { font-size: 36px; padding-bottom: 20px; }
+  .pcard > :not(.ph), .hp-proj > :not(.ph) { margin-left: 20px; margin-right: 20px; }
+}
+
 .nav-extra { display: none; }
 /* ---------- мобильное меню ---------- */
 .burger { cursor: pointer; }
@@ -572,7 +603,7 @@ body.cm-adding .cm-root, body.cm-adding .cm-root * { cursor: default !important;
   <div class="ind-top"><span class="ind-ico"><svg viewBox="0 0 32 32"><path d="M5 28V10l11-6 11 6v18 M5 28h22 M12 28v-8h8v8 M10 14h2 M20 14h2"/></svg></span><span class="round-ar">→</span></div>
   <h3 class="h4">Муниципальные заказчики</h3><p class="s">Генпланы, ПЗЗ, комплексные кадастровые работы и благоустройство.</p></a></div></div></section><section><div class="container">
   <div class="sh"><div class="sh-label"><span class="label">Проекты</span></div>
-  <div><div class="sh-title"><h2 class="h2" style="max-width:760px">Выполненные проекты</h2><a class="btn btn-outline" href="projects.html">Все проекты<span class="ar">→</span></a></div></div></div>
+  <div><div class="sh-title"><h2 class="h2" style="max-width:760px">Выполненные проекты</h2><a class="link" href="projects.html">Все проекты →</a></div></div></div>
   <div class="g3" style="row-gap:48px"><a class="hp-proj" href="project.html"><div class="ph " style="height:280px">Фото объекта</div>
   <p class="xs">Республика Карелия · Дороги · 2024</p><h3 class="h4">Реконструкция дороги «Подъезд к Германовскому скиту»</h3><p class="s">Полный комплекс изысканий для реконструкции участков дороги до II технической категории.</p></a><a class="hp-proj" href="project.html"><div class="ph " style="height:280px">Фото объекта</div>
   <p class="xs">Санкт-Петербург · Промышленность · 2023</p><h3 class="h4">Цеха автомобильного завода «АГМ»</h3><p class="s">ИГДИ, ИГИ, ИЭИ и ИГМИ для проектной документации с положительным заключением экспертизы.</p></a><a class="hp-proj" href="project.html"><div class="ph " style="height:280px">Фото объекта</div>

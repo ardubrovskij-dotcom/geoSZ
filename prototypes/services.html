@@ -109,7 +109,8 @@ section.tight { padding-top: 64px; }
 .crumbs span:last-child { color: var(--ink); }
 
 /* page title block */
-.ptitle { padding: 48px 0 0; display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: end; }
+.ptitle { padding: 48px 0 0; display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: start; }
+.ptitle > .stack-24 > .t:first-child { padding-top: 10px; }
 .ptitle .t { max-width: 380px; }
 
 /* grids */
@@ -438,6 +439,36 @@ section.tight { padding-top: 64px; }
   .ind-card .ind-top { padding-bottom: 24px; }
 }
 
+/* акцентная часть заголовка — всегда целой строкой */
+.h1 .mute, .h2 .mute { display: block; }
+/* подуслуги в ободке */
+.chip.sm { height: 28px; padding: 0 12px; font-size: 12.5px; background: transparent; }
+/* проекты карточками */
+.pcard, .hp-proj { background: #fff; border-radius: 16px; overflow: hidden; padding-bottom: 28px; display: flex; flex-direction: column; }
+.pcard > :not(.ph), .hp-proj > :not(.ph) { margin-left: 28px; margin-right: 28px; }
+.pcard > .ph, .hp-proj > .ph { border-radius: 0; }
+.hp-proj > .xs { margin-top: 12px; }
+/* таймлайн «Ключевые даты» */
+.tl { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; position: relative; padding-top: 28px; }
+.tl::before { content: ""; position: absolute; left: 0; right: 0; top: 0; border-top: 1px dashed var(--line); }
+.tl-i { position: relative; background: #fff; border-radius: 16px; padding: 28px; min-height: 240px; display: flex; flex-direction: column; gap: 12px; }
+.tl-i::before { content: ""; position: absolute; top: -33px; left: 28px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+.tl-n { font-size: 12px; color: var(--muted); }
+.tl-y { font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; margin-bottom: auto; padding-bottom: 32px; }
+.tl-i.now { background: var(--dark); color: #fff; }
+.tl-i.now .s, .tl-i.now .tl-n { color: rgba(255,255,255,.65); }
+@media (max-width: 1024px) {
+  .tl { grid-template-columns: repeat(2, 1fr); padding-top: 0; }
+  .tl::before, .tl-i::before { display: none; }
+  .tl-i { min-height: 200px; }
+}
+@media (max-width: 640px) {
+  .tl { grid-template-columns: 1fr; }
+  .tl-i { min-height: 0; }
+  .tl-y { font-size: 36px; padding-bottom: 20px; }
+  .pcard > :not(.ph), .hp-proj > :not(.ph) { margin-left: 20px; margin-right: 20px; }
+}
+
 .nav-extra { display: none; }
 /* ---------- мобильное меню ---------- */
 .burger { cursor: pointer; }
@@ -513,58 +544,49 @@ body.cm-adding .cm-root, body.cm-adding .cm-root * { cursor: default !important;
   <div class="hdr-right"><div class="hdr-phone">+7 (812) 456-71-96<small>Пн–Пт, 9:00–18:00</small></div><a class="btn btn-dark btn-sm" href="form.html">Отправить задачу<span class="ar">→</span></a><span class="burger" aria-label="Меню"><i></i><i></i></span></div>
 </header></div>
 <div class="container"><div class="crumbs"><span>Главная</span><span>/</span><span>Услуги</span></div><div class="ptitle"><h1 class="h1">Услуги</h1><div class="stack-24"><p class="t">Комплекс работ для подготовки и реализации инфраструктурных проектов: от изысканий до регистрации прав на землю.</p><a class="btn btn-dark" href="form.html">Отправить задачу<span class="ar">→</span></a></div></div></div><section class="tight"><div class="container"><div class="flags-row"></div><div class="g3"><a class="card" href="service.html" style="padding:0;overflow:hidden;display:flex;flex-direction:column">
-  <div class="ph " style="height:260px;border-radius:0">Фото направления</div>
   <div style="padding:28px;display:flex;flex-direction:column;gap:16px;flex:1">
-    <div class="between"><span class="br">01</span></div>
-    <h3 class="h4" style="min-height:50px">Проекты планировки и межевания территории</h3><div class="dots"><span>ППТ</span><span>ПМТ</span><span>Согласование</span><span>Утверждение</span></div><p class="s">Документация по планировке территории для размещения линейных и площадных объектов — от исходных данных до утверждения.</p>
+    <div class="between" style="align-items:flex-start;margin-bottom:24px"><span class="ind-ico"><svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="2"/><path d="M4 14h24 M14 4v24 M21 14v14"/></svg></span><span class="br">01</span></div>
+    <h3 class="h4" style="min-height:50px">Проекты планировки и межевания территории</h3><div class="chips"><span class="chip sm">ППТ</span><span class="chip sm">ПМТ</span><span class="chip sm">Согласование</span><span class="chip sm">Утверждение</span></div><p class="s">Документация по планировке территории для размещения линейных и площадных объектов — от исходных данных до утверждения.</p>
     <div class="between" style="margin-top:auto;padding-top:16px;border-top:1px solid var(--line)"><span class="xs">Срок от 4 мес.</span><span class="link">Об услуге →</span></div>
   </div></a><a class="card" href="service.html" style="padding:0;overflow:hidden;display:flex;flex-direction:column">
-  <div class="ph " style="height:260px;border-radius:0">Фото направления</div>
   <div style="padding:28px;display:flex;flex-direction:column;gap:16px;flex:1">
-    <div class="between"><span class="br">02</span></div>
-    <h3 class="h4" style="min-height:50px">Освобождение территории строительства, оформление прав на земельные участки</h3><div class="dots"><span>Изъятие</span><span>Аренда</span><span>Сервитуты</span><span>Регистрация прав</span></div><p class="s">Анализируем правовой статус земель под объектом и оформляем права на все занимаемые участки.</p>
+    <div class="between" style="align-items:flex-start;margin-bottom:24px"><span class="ind-ico"><svg viewBox="0 0 32 32"><path d="M8 3h11l5 5v21H8z M19 3v5h5 M12 18l3 3 6-6"/></svg></span><span class="br">02</span></div>
+    <h3 class="h4" style="min-height:50px">Освобождение территории строительства, оформление прав на земельные участки</h3><div class="chips"><span class="chip sm">Изъятие</span><span class="chip sm">Аренда</span><span class="chip sm">Сервитуты</span><span class="chip sm">Регистрация прав</span></div><p class="s">Анализируем правовой статус земель под объектом и оформляем права на все занимаемые участки.</p>
     <div class="between" style="margin-top:auto;padding-top:16px;border-top:1px solid var(--line)"><span class="xs">Срок от 3 мес.</span><span class="link">Об услуге →</span></div>
   </div></a><a class="card" href="service.html" style="padding:0;overflow:hidden;display:flex;flex-direction:column">
-  <div class="ph " style="height:260px;border-radius:0">Фото направления</div>
   <div style="padding:28px;display:flex;flex-direction:column;gap:16px;flex:1">
-    <div class="between"><span class="br">03</span></div>
-    <h3 class="h4" style="min-height:50px">Инженерные изыскания</h3><div class="dots"><span>Геодезия</span><span>Геология</span><span>Экология</span><span>Гидрометеорология</span></div><p class="s">Полный комплекс изысканий для проектирования и прохождения государственной экспертизы.</p>
+    <div class="between" style="align-items:flex-start;margin-bottom:24px"><span class="ind-ico"><svg viewBox="0 0 32 32"><path d="M16 3v5 M11 8h10v6H11z M16 14 L9 29 M16 14 L23 29 M16 14v15"/></svg></span><span class="br">03</span></div>
+    <h3 class="h4" style="min-height:50px">Инженерные изыскания</h3><div class="chips"><span class="chip sm">Геодезия</span><span class="chip sm">Геология</span><span class="chip sm">Экология</span><span class="chip sm">Гидрометеорология</span></div><p class="s">Полный комплекс изысканий для проектирования и прохождения государственной экспертизы.</p>
     <div class="between" style="margin-top:auto;padding-top:16px;border-top:1px solid var(--line)"><span class="xs">Срок от 1 мес.</span><span class="link">Об услуге →</span></div>
   </div></a><a class="card" href="service.html" style="padding:0;overflow:hidden;display:flex;flex-direction:column">
-  <div class="ph " style="height:260px;border-radius:0">Фото направления</div>
   <div style="padding:28px;display:flex;flex-direction:column;gap:16px;flex:1">
-    <div class="between"><span class="br">04</span></div>
-    <h3 class="h4" style="min-height:50px">Лесоустроительная документация</h3><div class="dots"><span>Проекты освоения лесов</span><span>Лесные декларации</span><span>Перевод земель</span></div><p class="s">Оформление лесных участков под строительство и эксплуатацию инфраструктурных объектов.</p>
+    <div class="between" style="align-items:flex-start;margin-bottom:24px"><span class="ind-ico"><svg viewBox="0 0 32 32"><path d="M16 3 L8 14h5 L6 23h20 L19 14h5z M16 23v6"/></svg></span><span class="br">04</span></div>
+    <h3 class="h4" style="min-height:50px">Лесоустроительная документация</h3><div class="chips"><span class="chip sm">Проекты освоения лесов</span><span class="chip sm">Лесные декларации</span><span class="chip sm">Перевод земель</span></div><p class="s">Оформление лесных участков под строительство и эксплуатацию инфраструктурных объектов.</p>
     <div class="between" style="margin-top:auto;padding-top:16px;border-top:1px solid var(--line)"><span class="xs">Срок от 2 мес.</span><span class="link">Об услуге →</span></div>
   </div></a><a class="card" href="service.html" style="padding:0;overflow:hidden;display:flex;flex-direction:column">
-  <div class="ph " style="height:260px;border-radius:0">Фото направления</div>
   <div style="padding:28px;display:flex;flex-direction:column;gap:16px;flex:1">
-    <div class="between"><span class="br">05</span></div>
-    <h3 class="h4" style="min-height:50px">Правовое обеспечение размещения линейных объектов</h3><div class="dots"><span>ЗОУИТ</span><span>Публичные сервитуты</span><span>Охранные зоны</span></div><p class="s">Сопровождаем дороги, ЛЭП и трубопроводы в органах власти и вносим сведения в ЕГРН.</p>
+    <div class="between" style="align-items:flex-start;margin-bottom:24px"><span class="ind-ico"><svg viewBox="0 0 32 32"><path d="M5 25 C11 25 10 7 16 7 S21 25 27 25"/><circle cx="5" cy="25" r="2"/><circle cx="27" cy="25" r="2"/></svg></span><span class="br">05</span></div>
+    <h3 class="h4" style="min-height:50px">Правовое обеспечение размещения линейных объектов</h3><div class="chips"><span class="chip sm">ЗОУИТ</span><span class="chip sm">Публичные сервитуты</span><span class="chip sm">Охранные зоны</span></div><p class="s">Сопровождаем дороги, ЛЭП и трубопроводы в органах власти и вносим сведения в ЕГРН.</p>
     <div class="between" style="margin-top:auto;padding-top:16px;border-top:1px solid var(--line)"><span class="xs">Срок от 2 мес.</span><span class="link">Об услуге →</span></div>
   </div></a><a class="card" href="service.html" style="padding:0;overflow:hidden;display:flex;flex-direction:column">
-  <div class="ph " style="height:260px;border-radius:0">Фото направления</div>
   <div style="padding:28px;display:flex;flex-direction:column;gap:16px;flex:1">
-    <div class="between"><span class="br">06</span></div>
-    <h3 class="h4" style="min-height:50px">Аэрофотосъёмка и лазерное сканирование</h3><div class="dots"><span>Съёмка с БПЛА</span><span>Ортофотопланы</span><span>Облака точек</span><span>ЦМР</span></div><p class="s">Быстро получаем точную основу для протяжённых и труднодоступных территорий.</p>
+    <div class="between" style="align-items:flex-start;margin-bottom:24px"><span class="ind-ico"><svg viewBox="0 0 32 32"><circle cx="7" cy="8" r="3"/><circle cx="25" cy="8" r="3"/><rect x="12" y="12" width="8" height="6" rx="1"/><path d="M9 10l3 3 M23 10l-3 3 M16 18v4 M12 27l4-5 4 5"/></svg></span><span class="br">06</span></div>
+    <h3 class="h4" style="min-height:50px">Аэрофотосъёмка и лазерное сканирование</h3><div class="chips"><span class="chip sm">Съёмка с БПЛА</span><span class="chip sm">Ортофотопланы</span><span class="chip sm">Облака точек</span><span class="chip sm">ЦМР</span></div><p class="s">Быстро получаем точную основу для протяжённых и труднодоступных территорий.</p>
     <div class="between" style="margin-top:auto;padding-top:16px;border-top:1px solid var(--line)"><span class="xs">Срок от 2 нед.</span><span class="link">Об услуге →</span></div>
   </div></a><a class="card" href="service.html" style="padding:0;overflow:hidden;display:flex;flex-direction:column">
-  <div class="ph " style="height:260px;border-radius:0">Фото направления</div>
   <div style="padding:28px;display:flex;flex-direction:column;gap:16px;flex:1">
-    <div class="between"><span class="br">07</span></div>
-    <h3 class="h4" style="min-height:50px">Градостроительная документация</h3><div class="dots"><span>Генпланы</span><span>ПЗЗ</span><span>ГПЗУ</span><span>Внесение изменений</span></div><p class="s">Разрабатываем и актуализируем документы территориального планирования и зонирования.</p>
+    <div class="between" style="align-items:flex-start;margin-bottom:24px"><span class="ind-ico"><svg viewBox="0 0 32 32"><path d="M4 28h24 M6 28V13h8v15 M14 28V5h12v23 M18 10h4 M18 15h4 M18 20h4 M9 17h2 M9 22h2"/></svg></span><span class="br">07</span></div>
+    <h3 class="h4" style="min-height:50px">Градостроительная документация</h3><div class="chips"><span class="chip sm">Генпланы</span><span class="chip sm">ПЗЗ</span><span class="chip sm">ГПЗУ</span><span class="chip sm">Внесение изменений</span></div><p class="s">Разрабатываем и актуализируем документы территориального планирования и зонирования.</p>
     <div class="between" style="margin-top:auto;padding-top:16px;border-top:1px solid var(--line)"><span class="xs">Срок от 3 мес.</span><span class="link">Об услуге →</span></div>
   </div></a><a class="card" href="service.html" style="padding:0;overflow:hidden;display:flex;flex-direction:column">
-  <div class="ph " style="height:260px;border-radius:0">Фото направления</div>
   <div style="padding:28px;display:flex;flex-direction:column;gap:16px;flex:1">
-    <div class="between"><span class="br">08</span></div>
-    <h3 class="h4" style="min-height:50px">Оценка объектов недвижимости</h3><div class="dots"><span>Рыночная оценка</span><span>Оценка для изъятия</span><span>Возмещение убытков</span></div><p class="s">Независимая оценка земли и объектов капитального строительства для сделок и изъятия.</p>
+    <div class="between" style="align-items:flex-start;margin-bottom:24px"><span class="ind-ico"><svg viewBox="0 0 32 32"><path d="M4 16 L16 4h12v12 L16 28z"/><circle cx="22" cy="10" r="2"/></svg></span><span class="br">08</span></div>
+    <h3 class="h4" style="min-height:50px">Оценка объектов недвижимости</h3><div class="chips"><span class="chip sm">Рыночная оценка</span><span class="chip sm">Оценка для изъятия</span><span class="chip sm">Возмещение убытков</span></div><p class="s">Независимая оценка земли и объектов капитального строительства для сделок и изъятия.</p>
     <div class="between" style="margin-top:auto;padding-top:16px;border-top:1px solid var(--line)"><span class="xs">Срок от 2 нед.</span><span class="link">Об услуге →</span></div>
   </div></a><a class="card" href="service.html" style="padding:0;overflow:hidden;display:flex;flex-direction:column">
-  <div class="ph " style="height:260px;border-radius:0">Фото направления</div>
   <div style="padding:28px;display:flex;flex-direction:column;gap:16px;flex:1">
-    <div class="between"><span class="br">09</span></div>
-    <h3 class="h4" style="min-height:50px">Кадастровые работы</h3><div class="dots"><span>Межевые планы</span><span>Технические планы</span><span>Акты обследования</span><span>Границы в ЕГРН</span></div><p class="s">Подготовка документов для кадастрового учёта и внесения границ объектов в ЕГРН.</p>
+    <div class="between" style="align-items:flex-start;margin-bottom:24px"><span class="ind-ico"><svg viewBox="0 0 32 32"><path d="M5 9 L18 5 L27 14 L21 27 L7 23z"/><circle cx="5" cy="9" r="1.6"/><circle cx="18" cy="5" r="1.6"/><circle cx="27" cy="14" r="1.6"/><circle cx="21" cy="27" r="1.6"/><circle cx="7" cy="23" r="1.6"/></svg></span><span class="br">09</span></div>
+    <h3 class="h4" style="min-height:50px">Кадастровые работы</h3><div class="chips"><span class="chip sm">Межевые планы</span><span class="chip sm">Технические планы</span><span class="chip sm">Акты обследования</span><span class="chip sm">Границы в ЕГРН</span></div><p class="s">Подготовка документов для кадастрового учёта и внесения границ объектов в ЕГРН.</p>
     <div class="between" style="margin-top:auto;padding-top:16px;border-top:1px solid var(--line)"><span class="xs">Срок от 2 нед.</span><span class="link">Об услуге →</span></div>
   </div></a></div></div></section><section><div class="container"><div class="dark band" style="padding:80px 80px;border-radius:24px">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px">

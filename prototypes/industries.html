@@ -109,7 +109,8 @@ section.tight { padding-top: 64px; }
 .crumbs span:last-child { color: var(--ink); }
 
 /* page title block */
-.ptitle { padding: 48px 0 0; display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: end; }
+.ptitle { padding: 48px 0 0; display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: start; }
+.ptitle > .stack-24 > .t:first-child { padding-top: 10px; }
 .ptitle .t { max-width: 380px; }
 
 /* grids */
@@ -438,6 +439,36 @@ section.tight { padding-top: 64px; }
   .ind-card .ind-top { padding-bottom: 24px; }
 }
 
+/* акцентная часть заголовка — всегда целой строкой */
+.h1 .mute, .h2 .mute { display: block; }
+/* подуслуги в ободке */
+.chip.sm { height: 28px; padding: 0 12px; font-size: 12.5px; background: transparent; }
+/* проекты карточками */
+.pcard, .hp-proj { background: #fff; border-radius: 16px; overflow: hidden; padding-bottom: 28px; display: flex; flex-direction: column; }
+.pcard > :not(.ph), .hp-proj > :not(.ph) { margin-left: 28px; margin-right: 28px; }
+.pcard > .ph, .hp-proj > .ph { border-radius: 0; }
+.hp-proj > .xs { margin-top: 12px; }
+/* таймлайн «Ключевые даты» */
+.tl { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; position: relative; padding-top: 28px; }
+.tl::before { content: ""; position: absolute; left: 0; right: 0; top: 0; border-top: 1px dashed var(--line); }
+.tl-i { position: relative; background: #fff; border-radius: 16px; padding: 28px; min-height: 240px; display: flex; flex-direction: column; gap: 12px; }
+.tl-i::before { content: ""; position: absolute; top: -33px; left: 28px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+.tl-n { font-size: 12px; color: var(--muted); }
+.tl-y { font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; margin-bottom: auto; padding-bottom: 32px; }
+.tl-i.now { background: var(--dark); color: #fff; }
+.tl-i.now .s, .tl-i.now .tl-n { color: rgba(255,255,255,.65); }
+@media (max-width: 1024px) {
+  .tl { grid-template-columns: repeat(2, 1fr); padding-top: 0; }
+  .tl::before, .tl-i::before { display: none; }
+  .tl-i { min-height: 200px; }
+}
+@media (max-width: 640px) {
+  .tl { grid-template-columns: 1fr; }
+  .tl-i { min-height: 0; }
+  .tl-y { font-size: 36px; padding-bottom: 20px; }
+  .pcard > :not(.ph), .hp-proj > :not(.ph) { margin-left: 20px; margin-right: 20px; }
+}
+
 .nav-extra { display: none; }
 /* ---------- мобильное меню ---------- */
 .burger { cursor: pointer; }
@@ -515,22 +546,22 @@ body.cm-adding .cm-root, body.cm-adding .cm-root * { cursor: default !important;
 <div class="container"><div class="crumbs"><span>Главная</span><span>/</span><span>Отраслевые решения</span></div><div class="ptitle"><h1 class="h1">Отраслевые решения</h1><div class="stack-24"><p class="t">Подбираем состав работ под специфику объекта и требования отраслевых заказчиков.</p></div></div></div><section class="tight"><div class="container"><div class="flags-row"></div><div class="g2"><a class="card" href="industry.html" style="padding:0;overflow:hidden;display:grid;grid-template-columns:1fr 1fr">
   <div class="ph " style="height:340px;border-radius:0">Фото отрасли</div>
   <div style="padding:32px;display:flex;flex-direction:column;gap:16px"><span class="br">01</span><h3 class="h3">Автомобильные дороги и мосты</h3><p class="s">Полосы отвода, ППТ, изыскания и оформление прав под реконструкцию и новое строительство.</p>
-  <div style="margin-top:auto"><a class="btn btn-outline btn-sm" href="industry.html">Страница отрасли<span class="ar">→</span></a></div></div></a><a class="card" href="industry.html" style="padding:0;overflow:hidden;display:grid;grid-template-columns:1fr 1fr">
+  <div style="margin-top:auto"><span class="link">Страница отрасли →</span></div></div></a><a class="card" href="industry.html" style="padding:0;overflow:hidden;display:grid;grid-template-columns:1fr 1fr">
   <div class="ph " style="height:340px;border-radius:0">Фото отрасли</div>
   <div style="padding:32px;display:flex;flex-direction:column;gap:16px"><span class="br">02</span><h3 class="h3">Электроэнергетика</h3><p class="s">Трассы ЛЭП и кабельных линий, подстанции, публичные сервитуты и охранные зоны.</p>
-  <div style="margin-top:auto"><a class="btn btn-outline btn-sm" href="industry.html">Страница отрасли<span class="ar">→</span></a></div></div></a><a class="card" href="industry.html" style="padding:0;overflow:hidden;display:grid;grid-template-columns:1fr 1fr">
+  <div style="margin-top:auto"><span class="link">Страница отрасли →</span></div></div></a><a class="card" href="industry.html" style="padding:0;overflow:hidden;display:grid;grid-template-columns:1fr 1fr">
   <div class="ph " style="height:340px;border-radius:0">Фото отрасли</div>
   <div style="padding:32px;display:flex;flex-direction:column;gap:16px"><span class="br">03</span><h3 class="h3">Газо- и нефтепроводы</h3><p class="s">Изыскания, ЗОУИТ и зоны минимальных расстояний магистральных трубопроводов.</p>
-  <div style="margin-top:auto"><a class="btn btn-outline btn-sm" href="industry.html">Страница отрасли<span class="ar">→</span></a></div></div></a><a class="card" href="industry.html" style="padding:0;overflow:hidden;display:grid;grid-template-columns:1fr 1fr">
+  <div style="margin-top:auto"><span class="link">Страница отрасли →</span></div></div></a><a class="card" href="industry.html" style="padding:0;overflow:hidden;display:grid;grid-template-columns:1fr 1fr">
   <div class="ph " style="height:340px;border-radius:0">Фото отрасли</div>
   <div style="padding:32px;display:flex;flex-direction:column;gap:16px"><span class="br">04</span><h3 class="h3">Водоснабжение и водоотведение</h3><p class="s">Документация по планировке для реконструкции сооружений и сетей.</p>
-  <div style="margin-top:auto"><a class="btn btn-outline btn-sm" href="industry.html">Страница отрасли<span class="ar">→</span></a></div></div></a><a class="card" href="industry.html" style="padding:0;overflow:hidden;display:grid;grid-template-columns:1fr 1fr">
+  <div style="margin-top:auto"><span class="link">Страница отрасли →</span></div></div></a><a class="card" href="industry.html" style="padding:0;overflow:hidden;display:grid;grid-template-columns:1fr 1fr">
   <div class="ph " style="height:340px;border-radius:0">Фото отрасли</div>
   <div style="padding:32px;display:flex;flex-direction:column;gap:16px"><span class="br">05</span><h3 class="h3">Промышленные объекты</h3><p class="s">Изыскания для проектирования цехов, площадок и производственных комплексов.</p>
-  <div style="margin-top:auto"><a class="btn btn-outline btn-sm" href="industry.html">Страница отрасли<span class="ar">→</span></a></div></div></a><a class="card" href="industry.html" style="padding:0;overflow:hidden;display:grid;grid-template-columns:1fr 1fr">
+  <div style="margin-top:auto"><span class="link">Страница отрасли →</span></div></div></a><a class="card" href="industry.html" style="padding:0;overflow:hidden;display:grid;grid-template-columns:1fr 1fr">
   <div class="ph " style="height:340px;border-radius:0">Фото отрасли</div>
   <div style="padding:32px;display:flex;flex-direction:column;gap:16px"><span class="br">06</span><h3 class="h3">Муниципальные заказчики</h3><p class="s">Генпланы, ПЗЗ, комплексные кадастровые работы и благоустройство.</p>
-  <div style="margin-top:auto"><a class="btn btn-outline btn-sm" href="industry.html">Страница отрасли<span class="ar">→</span></a></div></div></a></div></div></section><section><div class="container"><div class="dark band" style="padding:80px 80px;border-radius:24px">
+  <div style="margin-top:auto"><span class="link">Страница отрасли →</span></div></div></a></div></div></section><section><div class="container"><div class="dark band" style="padding:80px 80px;border-radius:24px">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px">
     <div class="stack-24"><span class="label on-dark">Заявка</span><h2 class="h2">Расскажите о задаче — <span class="mute">рассчитаем стоимость и сроки</span></h2><p class="t" style="max-width:420px">Ответим в течение рабочего дня. Можно приложить ТЗ, проект или выписку — так расчёт будет точнее.</p>
       <div class="stack-8 mt-40"><p class="xs">Или напишите напрямую</p><p class="h4">kadastr.vsem@gmail.com</p><p class="h4">+7 (931) 396-03-46</p></div></div>

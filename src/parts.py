@@ -112,6 +112,31 @@ PAGES = [
 ]
 
 
+SERVICE_ICONS = [
+    '<rect x="4" y="4" width="24" height="24" rx="2"/><path d="M4 14h24 M14 4v24 M21 14v14"/>',
+    '<path d="M8 3h11l5 5v21H8z M19 3v5h5 M12 18l3 3 6-6"/>',
+    '<path d="M16 3v5 M11 8h10v6H11z M16 14 L9 29 M16 14 L23 29 M16 14v15"/>',
+    '<path d="M16 3 L8 14h5 L6 23h20 L19 14h5z M16 23v6"/>',
+    '<path d="M5 25 C11 25 10 7 16 7 S21 25 27 25"/><circle cx="5" cy="25" r="2"/><circle cx="27" cy="25" r="2"/>',
+    '<circle cx="7" cy="8" r="3"/><circle cx="25" cy="8" r="3"/><rect x="12" y="12" width="8" height="6" rx="1"/><path d="M9 10l3 3 M23 10l-3 3 M16 18v4 M12 27l4-5 4 5"/>',
+    '<path d="M4 28h24 M6 28V13h8v15 M14 28V5h12v23 M18 10h4 M18 15h4 M18 20h4 M9 17h2 M9 22h2"/>',
+    '<path d="M4 16 L16 4h12v12 L16 28z"/><circle cx="22" cy="10" r="2"/>',
+    '<path d="M5 9 L18 5 L27 14 L21 27 L7 23z"/><circle cx="5" cy="9" r="1.6"/><circle cx="18" cy="5" r="1.6"/><circle cx="27" cy="14" r="1.6"/><circle cx="21" cy="27" r="1.6"/><circle cx="7" cy="23" r="1.6"/>',
+]
+INDUSTRY_ICONS = [
+    '<path d="M8 28 L14 4 M24 28 L18 4 M16 8v3 M16 15v3 M16 22v3"/>',
+    '<path d="M18 3 L8 18 h7 l-2 11 L24 13 h-7 z"/>',
+    '<path d="M3 12h10a4 4 0 0 1 4 4v13 M3 18h6a2 2 0 0 1 2 2v9 M3 9v12 M23 29V16a8 8 0 0 0-8-8H3"/>',
+    '<path d="M16 4 C16 4 7 14 7 20 a9 9 0 0 0 18 0 C25 14 16 4 16 4z M12 21a4 4 0 0 0 4 4"/>',
+    '<path d="M3 28V14l7 5v-5l7 5v-5l7 5V5h5v23z M3 28h26"/>',
+    '<path d="M5 28V10l11-6 11 6v18 M5 28h22 M12 28v-8h8v8 M10 14h2 M20 14h2"/>',
+]
+
+
+def icon(svg):
+    return f'<span class="ind-ico"><svg viewBox="0 0 32 32">{svg}</svg></span>'
+
+
 def btn(text, kind="dark", arrow=AR, sm=False, href="#"):
     cls = f"btn btn-{kind}" + (" btn-sm" if sm else "")
     a = f'<span class="ar">{arrow}</span>' if arrow else ""

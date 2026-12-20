@@ -109,7 +109,8 @@ section.tight { padding-top: 64px; }
 .crumbs span:last-child { color: var(--ink); }
 
 /* page title block */
-.ptitle { padding: 48px 0 0; display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: end; }
+.ptitle { padding: 48px 0 0; display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: start; }
+.ptitle > .stack-24 > .t:first-child { padding-top: 10px; }
 .ptitle .t { max-width: 380px; }
 
 /* grids */
@@ -438,6 +439,36 @@ section.tight { padding-top: 64px; }
   .ind-card .ind-top { padding-bottom: 24px; }
 }
 
+/* акцентная часть заголовка — всегда целой строкой */
+.h1 .mute, .h2 .mute { display: block; }
+/* подуслуги в ободке */
+.chip.sm { height: 28px; padding: 0 12px; font-size: 12.5px; background: transparent; }
+/* проекты карточками */
+.pcard, .hp-proj { background: #fff; border-radius: 16px; overflow: hidden; padding-bottom: 28px; display: flex; flex-direction: column; }
+.pcard > :not(.ph), .hp-proj > :not(.ph) { margin-left: 28px; margin-right: 28px; }
+.pcard > .ph, .hp-proj > .ph { border-radius: 0; }
+.hp-proj > .xs { margin-top: 12px; }
+/* таймлайн «Ключевые даты» */
+.tl { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; position: relative; padding-top: 28px; }
+.tl::before { content: ""; position: absolute; left: 0; right: 0; top: 0; border-top: 1px dashed var(--line); }
+.tl-i { position: relative; background: #fff; border-radius: 16px; padding: 28px; min-height: 240px; display: flex; flex-direction: column; gap: 12px; }
+.tl-i::before { content: ""; position: absolute; top: -33px; left: 28px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+.tl-n { font-size: 12px; color: var(--muted); }
+.tl-y { font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; margin-bottom: auto; padding-bottom: 32px; }
+.tl-i.now { background: var(--dark); color: #fff; }
+.tl-i.now .s, .tl-i.now .tl-n { color: rgba(255,255,255,.65); }
+@media (max-width: 1024px) {
+  .tl { grid-template-columns: repeat(2, 1fr); padding-top: 0; }
+  .tl::before, .tl-i::before { display: none; }
+  .tl-i { min-height: 200px; }
+}
+@media (max-width: 640px) {
+  .tl { grid-template-columns: 1fr; }
+  .tl-i { min-height: 0; }
+  .tl-y { font-size: 36px; padding-bottom: 20px; }
+  .pcard > :not(.ph), .hp-proj > :not(.ph) { margin-left: 20px; margin-right: 20px; }
+}
+
 .nav-extra { display: none; }
 /* ---------- мобильное меню ---------- */
 .burger { cursor: pointer; }
@@ -522,8 +553,7 @@ body.cm-adding .cm-root, body.cm-adding .cm-root * { cursor: default !important;
 <section><div class="container"><div class="sh"><div class="sh-label"><span class="label">Ход работ</span></div>
   <div><div class="sh-title"><h2 class="h2" style="max-width:760px">Этапы и принятые решения</h2></div></div></div><div class="rows"><div class="rowi" style="grid-template-columns:300px 1fr 1fr"><span class="br">Этап 01</span><h3 class="h4">Подготовка</h3><p class="s">Сбор исходных данных, программа изысканий, согласование с заказчиком.</p></div><div class="rowi" style="grid-template-columns:300px 1fr 1fr"><span class="br">Этап 02</span><h3 class="h4">Инженерно-геодезические изыскания</h3><p class="s">Топографическая съёмка 1:500 полосы реконструкции, съёмка искусственных сооружений.</p></div><div class="rowi" style="grid-template-columns:300px 1fr 1fr"><span class="br">Этап 03</span><h3 class="h4">Инженерно-геологические изыскания</h3><p class="s">Бурение скважин, отбор проб, лабораторные испытания грунтов.</p></div><div class="rowi" style="grid-template-columns:300px 1fr 1fr"><span class="br">Этап 04</span><h3 class="h4">Экологические и гидрометеорологические изыскания</h3><p class="s">Оценка состояния территории и водотоков с учётом особо охраняемого статуса острова.</p></div><div class="rowi" style="grid-template-columns:300px 1fr 1fr"><span class="br">Этап 05</span><h3 class="h4">Отчёты и экспертиза</h3><p class="s">Технические отчёты и сопровождение до положительного заключения.</p></div></div></div></section>
 <section><div class="container"><div class="dark band" style="padding:80px"><span class="label on-dark">Результат</span><h2 class="h2 mt-24" style="max-width:720px">Положительное заключение экспертизы <span class="mute">с первого раза</span></h2>
-  <div class="stats mt-56" style="border-color:rgba(255,255,255,.18)"><div><div class="num">12 км</div><p class="s mt-16">протяжённость участков</p></div><div style="border-color:rgba(255,255,255,.18)"><div class="num">48</div><p class="s mt-16">скважин</p></div><div style="border-color:rgba(255,255,255,.18)"><div class="num">4 мес.</div><p class="s mt-16">срок работ</p></div><div style="border-color:rgba(255,255,255,.18)"><div class="num">4</div><p class="s mt-16">вида изысканий</p></div></div>
-  <p class="xs mt-24">Показатели — по подтверждённым данным заказчика</p></div></div></section>
+  <div class="stats mt-56" style="border-color:rgba(255,255,255,.18)"><div><div class="num">12 км</div><p class="s mt-16">протяжённость участков</p></div><div style="border-color:rgba(255,255,255,.18)"><div class="num">48</div><p class="s mt-16">скважин</p></div><div style="border-color:rgba(255,255,255,.18)"><div class="num">4 мес.</div><p class="s mt-16">срок работ</p></div><div style="border-color:rgba(255,255,255,.18)"><div class="num">4</div><p class="s mt-16">вида изысканий</p></div></div></div></div></section>
 <section><div class="container"><div class="sh"><div class="sh-label"><span class="label">Фотографии</span></div>
   <div><div class="sh-title"><h2 class="h2" style="max-width:760px">Галерея</h2><div class="row"><span class="round-ar">←</span><span class="round-ar dark">→</span></div></div></div></div><div style="display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:280px 280px;gap:20px">
   <div class="ph " style="grid-row:span 2">Фото 1</div><div class="ph " style="">Фото 2</div><div class="ph " style="">Фото 3</div><div class="ph " style="grid-column:span 2">Фото 4</div></div></div></section>

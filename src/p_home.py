@@ -69,14 +69,7 @@ def home():
   <div class="mt-40" style="display:flex;justify-content:center">{btn("Все услуги", "dark", href="services.html")}</div>
 </div></section>'''
 
-    ICONS = [
-        '<path d="M8 28 L14 4 M24 28 L18 4 M16 8v3 M16 15v3 M16 22v3"/>',
-        '<path d="M18 3 L8 18 h7 l-2 11 L24 13 h-7 z"/>',
-        '<path d="M3 12h10a4 4 0 0 1 4 4v13 M3 18h6a2 2 0 0 1 2 2v9 M3 9v12 M23 29V16a8 8 0 0 0-8-8H3"/>',
-        '<path d="M16 4 C16 4 7 14 7 20 a9 9 0 0 0 18 0 C25 14 16 4 16 4z M12 21a4 4 0 0 0 4 4"/>',
-        '<path d="M3 28V14l7 5v-5l7 5v-5l7 5V5h5v23z M3 28h26"/>',
-        '<path d="M5 28V10l11-6 11 6v18 M5 28h22 M12 28v-8h8v8 M10 14h2 M20 14h2"/>',
-    ]
+    ICONS = INDUSTRY_ICONS
     ind_cards = "".join(f'''<a class="card ind-card" href="industry.html">
   <div class="ind-top"><span class="ind-ico"><svg viewBox="0 0 32 32">{ICONS[i % len(ICONS)]}</svg></span><span class="round-ar">{AR}</span></div>
   <h3 class="h4">{n}</h3><p class="s">{d}</p></a>''' for i, (n, d) in enumerate(INDUSTRIES))
@@ -89,7 +82,7 @@ def home():
     pcards = "".join(f'''<a class="hp-proj" href="project.html">{ph("Фото объекта", "height:280px")}
   <p class="xs">{x["reg"]} · {x["ind"]} · {x["y"]}</p><h3 class="h4">{x["t"]}</h3><p class="s">{x["d"]}</p></a>''' for x in (p[0], p[1], p[3]))
     projects = f'''<section><div class="container">
-  {sh("Проекты", "Выполненные проекты", "", btn("Все проекты", "outline", href="projects.html"))}
+  {sh("Проекты", "Выполненные проекты", "", f'<a class="link" href="projects.html">Все проекты {AR}</a>')}
   <div class="g3" style="row-gap:48px">{pcards}</div></div></section>'''
 
     tiles = "".join(f'<div class="region-tile"><span class="s" style="color:var(--ink)">{n}</span><b>{c}</b></div>' for n, c in REGIONS[:4])

@@ -11,10 +11,9 @@ def services():
     cards = ""
     for i, (n, sub, d, term) in enumerate(SERVICES):
         cards += f'''<a class="card" href="service.html" style="padding:0;overflow:hidden;display:flex;flex-direction:column">
-  {ph("Фото направления", "height:260px;border-radius:0")}
   <div style="padding:28px;display:flex;flex-direction:column;gap:16px;flex:1">
-    <div class="between"><span class="br">{i + 1:02d}</span>{flag("Опционально: калькулятор") if i in (2, 8) else ""}</div>
-    <h3 class="h4" style="min-height:50px">{n}</h3>{dots(sub)}<p class="s">{d}</p>
+    <div class="between" style="align-items:flex-start;margin-bottom:24px">{icon(SERVICE_ICONS[i])}<span class="br">{i + 1:02d}</span></div>
+    <h3 class="h4" style="min-height:50px">{n}</h3>{chips(sub, "sm")}<p class="s">{d}</p>
     <div class="between" style="margin-top:auto;padding-top:16px;border-top:1px solid var(--line)"><span class="xs">Срок {term}</span><span class="link">Об услуге {AR}</span></div>
   </div></a>'''
     body = C(crumbs("Главная", "Услуги") + ptitle("Услуги", "Комплекс работ для подготовки и реализации инфраструктурных проектов: от изысканий до регистрации прав на землю.", btn("Отправить задачу", href="form.html"))) + \
@@ -28,7 +27,7 @@ def industries():
     cards = "".join(f'''<a class="card" href="industry.html" style="padding:0;overflow:hidden;display:grid;grid-template-columns:1fr 1fr">
   {ph("Фото отрасли", "height:340px;border-radius:0")}
   <div style="padding:32px;display:flex;flex-direction:column;gap:16px"><span class="br">{i + 1:02d}</span><h3 class="h3">{n}</h3><p class="s">{d}</p>
-  <div style="margin-top:auto">{btn("Страница отрасли", "outline", sm=True, href="industry.html")}</div></div></a>''' for i, (n, d) in enumerate(INDUSTRIES))
+  <div style="margin-top:auto"><span class="link">Страница отрасли {AR}</span></div></div></a>''' for i, (n, d) in enumerate(INDUSTRIES))
     body = C(crumbs("Главная", "Отраслевые решения") + ptitle("Отраслевые решения", "Подбираем состав работ под специфику объекта и требования отраслевых заказчиков.")) + \
         f'''<section class="tight">{C(f'<div class="flags-row">{flag("Не фиксируем названия и количество отраслей до ответа заказчика")}{flag("Каталог или только вход в страницы отраслей — уточнить")}</div><div class="g2">{cards}</div>')}</section>''' + \
         request_form()
@@ -60,7 +59,7 @@ def company():
     depts = "".join(f'<div class="card stack-16" style="min-height:220px;display:flex;flex-direction:column"><span class="br">{i + 1:02d}</span><h3 class="h4">{n}</h3><p class="s" style="margin-top:auto">{d}</p></div>' for i, (n, d) in enumerate(DEPTS))
     hist = [("2011", "Основание компании в Санкт-Петербурге"), ("2014", "Первые муниципальные контракты в Ленинградской области"),
             ("2016", "Сотрудничество с ФКУ Упрдор «Северо-Запад»"), ("2020", "50+ реализованных проектов"), ("2026", "29 регионов работ")]
-    steps = "".join(f'<div><p class="h3">{y}</p><p class="s mt-16" style="padding-right:24px">{t}</p></div>' for y, t in hist)
+    steps = "".join(f'<div class="tl-i{" now" if i == len(hist) - 1 else ""}"><span class="tl-n">{i + 1:02d}</span><p class="tl-y">{y}</p><p class="s">{t}</p></div>' for i, (y, t) in enumerate(hist))
     team = "".join(f'<div class="stack-12">{ph("Фото специалиста", "height:340px")}<h3 class="h4">Имя Фамилия</h3><p class="s">{r}</p></div>' for r in
                    ["Генеральный директор", "Руководитель департамента изысканий", "Главный кадастровый инженер", "Руководитель юридического отдела"])
     regions = "".join(f'<div class="region-tile"><span class="s" style="color:var(--ink)">{n}</span><b>{c}</b></div>' for n, c in REGIONS)
@@ -70,11 +69,10 @@ def company():
 <section>{C(f"""{sh("Чем занимаемся", "Берём на себя весь путь объекта", "от изысканий до регистрации прав")}
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px"><p class="t">Работаем с проектными и строительными компаниями, сетевыми организациями, госзаказчиками и муниципалитетами. Выполняем инженерные изыскания, готовим документацию по планировке, оформляем права на землю и сопровождаем объекты в органах власти.</p>
   <p class="t">Залог результата — люди: специалисты в области земельно-имущественных отношений, кадастра, землеустройства, оценки, проектирования, геодезии и картографии.</p></div>""")}</section>
-<section>{C(f"""<div class="stats"><div><div class="num">15</div><p class="s mt-16">лет на рынке</p></div><div><div class="num">80+</div><p class="s mt-16">госконтрактов</p></div><div><div class="num">51</div><p class="s mt-16">проект в портфолио</p></div><div><div class="num">35</div><p class="s mt-16">отзывов и благодарностей</p></div></div>
-  <p class="xs mt-16">Подтверждённые значения и подписи — от заказчика</p>""")}</section>
+<section>{C(f"""<div class="stats"><div><div class="num">15</div><p class="s mt-16">лет на рынке</p></div><div><div class="num">80+</div><p class="s mt-16">госконтрактов</p></div><div><div class="num">51</div><p class="s mt-16">проект в портфолио</p></div><div><div class="num">35</div><p class="s mt-16">отзывов и благодарностей</p></div></div>""")}</section>
 <section>{C(sh("Подразделения", "Шесть подразделений", "под задачи проекта") + f'<div class="g3">{depts}</div>')}</section>
-<section>{C(sh("История", "Ключевые даты") + f'<div class="flags-row">{flag("История и команда — добавить при наличии материалов")}</div><div class="steps">{steps}</div><div class="g4 mt-56">{team}</div>')}</section>
-<section>{C(sh("География", "Регионы работ", "", "", "Наши специалисты работали в 29 регионах — от Калининградской области до Камчатки.") + f'<div class="g4">{regions}</div>')}</section>
+<section>{C(sh("История", "Ключевые даты") + f'<div class="flags-row">{flag("История и команда — добавить при наличии материалов")}</div><div class="tl">{steps}</div><div class="g4 mt-56">{team}</div>')}</section>
+<section>{C(sh("География", "Регионы работ", "", "", "Наши специалисты работали в 29 регионах — от Калининградской области до Камчатки.") + geo_map() + f'<div class="g4 mt-24">{regions}</div>')}</section>
 <section>{C(sh("Партнёры", "Партнёры и заказчики", "", flag("Отдельная страница или блок — уточнить")) + f'<div class="g4">{partners}</div>')}</section>
 <section>{C(f"""<div class="g2"><a class="card" href="licenses.html" style="min-height:260px;display:flex;flex-direction:column;justify-content:space-between"><span class="label">Документы</span><div class="between"><h3 class="h3">Лицензии и СРО</h3><span class="round-ar dark">{AR}</span></div></a>
   <a class="card" href="projects.html" style="min-height:260px;display:flex;flex-direction:column;justify-content:space-between"><span class="label">Портфолио</span><div class="between"><h3 class="h3">Выполненные проекты</h3><span class="round-ar dark">{AR}</span></div></a></div>""")}</section>'''
@@ -113,7 +111,7 @@ def licenses():
   <div class="overlay mt-16" style="padding:40px 60px"><div style="width:560px;position:relative">{scan()}
   <div class="between mt-16" style="color:#fff"><span class="s" style="color:#fff">Выписка из реестра СРО изыскателей · 1 / 3</span><div class="row"><span class="round-ar">←</span><span class="round-ar">→</span>{btn("Скачать", "light", arrow="↓", sm=True)}</div></div></div></div>""")}</section>'''
     body = C(crumbs("Главная", "Лицензии и СРО") + ptitle("Лицензии, допуски и свидетельства", "Актуальные документы на все виды работ. Для тендерной документации отправим заверенные копии.", btn("Запросить для тендера", href="form.html"))) + \
-        f'<section class="tight">{C(f"""<div class="g4" style="row-gap:56px">{cards}</div><p class="xs mt-24">Актуальные файлы предоставляет заказчик</p>""")}</section>' + modal
+        f'<section class="tight">{C(f"""<div class="g4" style="row-gap:56px">{cards}</div>""")}</section>' + modal
     return page("licenses", "Лицензии и СРО", body)
 
 
@@ -195,12 +193,12 @@ def service():
            "Цифровая модель местности (DWG)", "Материалы полевых измерений и оценки точности", "Согласование отчёта в органе архитектуры"]
     rc = "".join(f'<div class="between" style="padding:22px 0;border-bottom:1px solid var(--line)"><span class="h4" style="font-size:18px">{r}</span><span class="xs">{f}</span></div>' for r, f in zip(res, ["PDF", "DWG, PDF", "XLSX", "DWG", "PDF", "—"]))
     pc = "".join(project_card(p, 260) for p in [PROJECTS[0], PROJECTS[1], PROJECTS[8]])
-    body = C(crumbs("Главная", "Услуги", n)) + f'''<section class="tight">{C(f"""<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
-  <div class="stack-32" style="display:flex;flex-direction:column;justify-content:space-between"><div class="stack-24">{label("Услуга 03")}<h1 class="h1">{n}</h1>{dots(sub)}
-    <p class="lead">Полный комплекс изысканий для проектирования, строительства и реконструкции — с сопровождением государственной экспертизы.</p></div>
-    <div class="row">{btn("Отправить задачу", href="form.html")}{btn("Рассчитать стоимость", "outline", arrow="↓")}</div>
-    <div class="cells c3" style="border-top:1px solid var(--line)"><div class="cell" style="min-height:0;padding-bottom:0;border-bottom:0"><p class="h4">{term}</p><p class="xs mt-16">срок</p></div><div class="cell" style="min-height:0;padding-bottom:0;border-bottom:0"><p class="h4">1:500 – 1:25 000</p><p class="xs mt-16">масштаб съёмки</p></div><div class="cell" style="min-height:0;padding-bottom:0;border-bottom:0"><p class="h4">СРО</p><p class="xs mt-16">допуск изыскателей</p></div></div></div>
-  {ph("Фото: изыскатели на объекте", "height:640px")}</div>""")}</section>
+    body = C(crumbs("Главная", "Услуги", n)) + f'''<section class="tight">{C(f"""<div class="ptitle" style="padding-top:24px;grid-template-columns:1fr 500px">
+  <div class="stack-24">{label("Услуга 03")}<h1 class="h1">{n}</h1>{chips(sub, "sm")}</div>
+  <div class="stack-24"><p class="t" style="color:var(--ink)">Полный комплекс изысканий для проектирования, строительства и реконструкции — с сопровождением государственной экспертизы.</p>
+    <div class="row">{btn("Отправить задачу", href="form.html")}{btn("Рассчитать стоимость", "outline", arrow="↓")}</div></div></div>
+  <div class="cells c3 mt-56" style="border-top:1px solid var(--line)"><div class="cell" style="min-height:0;padding-bottom:0;border-bottom:0"><p class="h4">{term}</p><p class="xs mt-16">срок</p></div><div class="cell" style="min-height:0;padding-bottom:0;border-bottom:0"><p class="h4">1:500 – 1:25 000</p><p class="xs mt-16">масштаб съёмки</p></div><div class="cell" style="min-height:0;padding-bottom:0;border-bottom:0"><p class="h4">СРО</p><p class="xs mt-16">допуск изыскателей</p></div></div>""")}</section>
+<section class="tight"><div class="wide">{ph("Фото: изыскатели на объекте", "height:560px;border-radius:24px")}</div></section>
 <section>{C(sh("Задачи и объекты", "Для чего нужна услуга", "и для каких объектов", "", "Обоснование проектирования, оценка природных и техногенных условий площадки, исходные данные для проектной документации и экспертизы.") + f'<div class="cells c4">{tc}</div>')}</section>
 <section>{C(sh("Состав и этапы", "Как проходит работа", "", "", "В рамках изысканий выполняем топографическую и кадастровую съёмку, геологические, экологические и гидрометеорологические изыскания, аэрофотосъёмку и вынос границ в натуру.") + f'<div class="steps">{st}</div>')}</section>
 {calculator()}
@@ -261,8 +259,7 @@ def project():
 <section>{C(sh("Задача", "Что требовалось заказчику") + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:40px"><p class="lead">Выполнить полный комплекс инженерных изысканий для реконструкции участков автомобильной дороги с повышением эксплуатационных показателей до II технической категории.</p><p class="t">Германовский скит — один из скитов Валаамского монастыря. Он расположен на острове Сюскюянсаари в Питкярантском районе Республики Карелия: работы велись с учётом особого статуса территории и ограниченной логистики.</p></div>')}</section>
 <section>{C(sh("Ход работ", "Этапы и принятые решения") + f'<div class="rows">{st}</div>')}</section>
 <section>{C(f"""<div class="dark band" style="padding:80px">{label("Результат", True)}<h2 class="h2 mt-24" style="max-width:720px">Положительное заключение экспертизы <span class="mute">с первого раза</span></h2>
-  <div class="stats mt-56" style="border-color:rgba(255,255,255,.18)"><div><div class="num">12 км</div><p class="s mt-16">протяжённость участков</p></div><div style="border-color:rgba(255,255,255,.18)"><div class="num">48</div><p class="s mt-16">скважин</p></div><div style="border-color:rgba(255,255,255,.18)"><div class="num">4 мес.</div><p class="s mt-16">срок работ</p></div><div style="border-color:rgba(255,255,255,.18)"><div class="num">4</div><p class="s mt-16">вида изысканий</p></div></div>
-  <p class="xs mt-24">Показатели — по подтверждённым данным заказчика</p></div>""")}</section>
+  <div class="stats mt-56" style="border-color:rgba(255,255,255,.18)"><div><div class="num">12 км</div><p class="s mt-16">протяжённость участков</p></div><div style="border-color:rgba(255,255,255,.18)"><div class="num">48</div><p class="s mt-16">скважин</p></div><div style="border-color:rgba(255,255,255,.18)"><div class="num">4 мес.</div><p class="s mt-16">срок работ</p></div><div style="border-color:rgba(255,255,255,.18)"><div class="num">4</div><p class="s mt-16">вида изысканий</p></div></div></div>""")}</section>
 <section>{C(sh("Фотографии", "Галерея", "", '<div class="row"><span class="round-ar">←</span><span class="round-ar dark">→</span></div>') + gal)}</section>
 <section>{C(sh("Связанные услуги", "Какие услуги оказаны") + f'<div class="rows">' + ''.join(f'<a class="rowi" href="service.html" style="grid-template-columns:300px 1fr 360px 44px"><span class="br">{SERVICES.index(s) + 1:02d}</span><h3 class="h4">{s[0]}</h3>{dots(s[1])}<span class="round-ar">{AR}</span></a>' for s in [SERVICES[2], SERVICES[5]]) + '</div>')}</section>
 <section>{C(sh("Похожие проекты", "Другие кейсы отрасли", "", btn("Каталог проектов", "outline", href="projects.html")) + f'<div class="g3">{sim}</div>')}</section>
