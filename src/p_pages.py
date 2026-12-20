@@ -193,7 +193,7 @@ def service():
            "Цифровая модель местности (DWG)", "Материалы полевых измерений и оценки точности", "Согласование отчёта в органе архитектуры"]
     rc = "".join(f'<div class="between" style="padding:22px 0;border-bottom:1px solid var(--line)"><span class="h4" style="font-size:18px">{r}</span><span class="xs">{f}</span></div>' for r, f in zip(res, ["PDF", "DWG, PDF", "XLSX", "DWG", "PDF", "—"]))
     pc = "".join(project_card(p, 260) for p in [PROJECTS[0], PROJECTS[1], PROJECTS[8]])
-    body = C(crumbs("Главная", "Услуги", n)) + f'''<section class="tight">{C(f"""<div class="ptitle" style="padding-top:24px;grid-template-columns:1fr 500px">
+    body = C(crumbs("Главная", "Услуги", n)) + f'''<section class="tight">{C(f"""<div class="ptitle ptitle-wide" style="padding-top:24px">
   <div class="stack-24">{label("Услуга 03")}<h1 class="h1">{n}</h1>{chips(sub, "sm")}</div>
   <div class="stack-24"><p class="t" style="color:var(--ink)">Полный комплекс изысканий для проектирования, строительства и реконструкции — с сопровождением государственной экспертизы.</p>
     <div class="row">{btn("Отправить задачу", href="form.html")}{btn("Рассчитать стоимость", "outline", arrow="↓")}</div></div></div>
