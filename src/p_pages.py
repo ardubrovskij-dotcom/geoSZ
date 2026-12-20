@@ -262,7 +262,7 @@ def project():
   <div class="stats mt-56" style="border-color:rgba(255,255,255,.18)"><div><div class="num">12 км</div><p class="s mt-16">протяжённость участков</p></div><div style="border-color:rgba(255,255,255,.18)"><div class="num">48</div><p class="s mt-16">скважин</p></div><div style="border-color:rgba(255,255,255,.18)"><div class="num">4 мес.</div><p class="s mt-16">срок работ</p></div><div style="border-color:rgba(255,255,255,.18)"><div class="num">4</div><p class="s mt-16">вида изысканий</p></div></div></div>""")}</section>
 <section>{C(sh("Фотографии", "Галерея", "", '<div class="row"><span class="round-ar">←</span><span class="round-ar dark">→</span></div>') + gal)}</section>
 <section>{C(sh("Связанные услуги", "Какие услуги оказаны") + f'<div class="rows">' + ''.join(f'<a class="rowi" href="service.html" style="grid-template-columns:300px 1fr 360px 44px"><span class="br">{SERVICES.index(s) + 1:02d}</span><h3 class="h4">{s[0]}</h3>{dots(s[1])}<span class="round-ar">{AR}</span></a>' for s in [SERVICES[2], SERVICES[5]]) + '</div>')}</section>
-<section>{C(sh("Похожие проекты", "Другие кейсы отрасли", "", btn("Каталог проектов", "outline", href="projects.html")) + f'<div class="g3">{sim}</div>')}</section>
+<section>{C(sh("Похожие проекты", "Другие кейсы отрасли", "", f'<a class="link" href="projects.html">Каталог проектов {AR}</a>') + f'<div class="g3">{sim}</div>')}</section>
 ''' + request_form("Обсудим похожую задачу?", "Рассчитаем стоимость для вашего объекта", lbl="Обсудить проект")
     return page("project", "Страница проекта", body)
 
