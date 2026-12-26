@@ -474,6 +474,49 @@ section.tight { padding-top: 64px; }
 .logo-ph img { max-width: 70%; max-height: 48px; object-fit: contain; filter: grayscale(1); opacity: .85; }
 .logo-ph img + span { display: none; }
 
+/* страница проекта: переключатель вариантов */
+.crumbs-row { align-items: center; flex-wrap: wrap; gap: 12px; }
+.vswitch { display: inline-flex; align-items: center; gap: 4px; padding: 4px; margin-top: 24px; border: 1px solid var(--line); border-radius: 100px; background: #fff; }
+.vswitch .xs { padding: 0 10px 0 12px; }
+.vswitch a { display: inline-flex; gap: 8px; align-items: center; height: 32px; padding: 0 14px; border-radius: 100px; font-size: 13px; color: var(--soft); }
+.vswitch a b { font-weight: 600; color: var(--ink); }
+.vswitch a.on { background: var(--ink); color: #fff; }
+.vswitch a.on b { color: #fff; }
+/* вариант А: «О проекте» */
+.about-done { border-top: 1px solid var(--line); padding-top: 32px; display: grid; grid-template-columns: 300px 1fr; gap: 40px; }
+.about-done ul { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.about-done li { position: relative; padding-left: 28px; font-size: 16px; line-height: 1.55; }
+.about-done li::before { content: "—"; position: absolute; left: 0; color: var(--muted); }
+/* вариант Б: раскрывающиеся этапы */
+.stages { border-top: 1px solid var(--line); }
+.stage { border-bottom: 1px solid var(--line); }
+.stage summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 140px 1fr 1fr 44px; gap: 24px; align-items: center; padding: 28px 0; }
+.stage summary::-webkit-details-marker { display: none; }
+.stage summary .pm { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); position: relative; }
+.stage summary .pm::before, .stage summary .pm::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; background: var(--ink); transform: translate(-50%, -50%); }
+.stage summary .pm::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .2s; }
+.stage[open] summary .pm { background: var(--ink); border-color: var(--ink); }
+.stage[open] summary .pm::before { background: #fff; }
+.stage[open] summary .pm::after { transform: translate(-50%, -50%) rotate(0); background: #fff; }
+.stage summary:hover .h4 { text-decoration: underline; text-underline-offset: 4px; }
+.stage-body { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; padding: 0 68px 32px 164px; }
+/* О компании */
+.about-text { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 80px; }
+.about-quote { margin-top: 56px; padding: 32px 240px 0 0; border-top: 1px solid var(--line); }
+@media (max-width: 1024px) { .about-quote { padding-right: 0; } }
+@media (max-width: 1024px) {
+  .about-done, .about-text { grid-template-columns: 1fr; gap: 24px; }
+  .stage summary { grid-template-columns: 1fr 44px; row-gap: 8px; }
+  .stage summary .br, .stage summary .h4, .stage summary .s { grid-column: 1; }
+  .stage summary .pm { grid-column: 2; grid-row: 1 / 4; }
+  .stage-body { grid-template-columns: 1fr; padding: 0 0 28px; }
+}
+@media (max-width: 640px) {
+  .vswitch { width: 100%; flex-wrap: wrap; border-radius: 16px; }
+  .vswitch .xs { width: 100%; padding: 6px 10px 2px; }
+  .vswitch a { flex: 1; justify-content: center; }
+}
+
 .nav-extra { display: none; }
 /* ---------- мобильное меню ---------- */
 .burger { cursor: pointer; }
@@ -549,17 +592,23 @@ body.cm-adding .cm-root, body.cm-adding .cm-root * { cursor: default !important;
   <div class="hdr-right"><div class="hdr-phone">+7 (812) 456-71-96<small>Пн–Пт, 9:00–18:00</small></div><a class="btn btn-dark btn-sm" href="form.html">Отправить задачу<span class="ar">→</span></a><span class="burger" aria-label="Меню"><i></i><i></i></span></div>
 </header></div>
 <div class="container"><div class="crumbs"><span>Главная</span><span>/</span><span>О компании</span></div><div class="ptitle"><h1 class="h1">Изыскания и землеустройство для инфраструктуры с 2011 года</h1><div class="stack-24"><p class="t">«Геосервис» реализует полный спектр работ по территориальному планированию, землеустройству, кадастру, оценке и правовому сопровождению.</p></div></div></div><section class="tight"><div class="wide"><div class="ph " style="height:620px;border-radius:24px">Фото: офис / команда / работа в поле</div></div></section>
-<section><div class="container"><div class="sh"><div class="sh-label"><span class="label">Чем занимаемся</span></div>
-  <div><div class="sh-title"><h2 class="h2" style="max-width:760px">Берём на себя весь путь объекта <span class="mute">от изысканий до регистрации прав</span></h2></div></div></div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px"><p class="t">Работаем с проектными и строительными компаниями, сетевыми организациями, госзаказчиками и муниципалитетами. Выполняем инженерные изыскания, готовим документацию по планировке, оформляем права на землю и сопровождаем объекты в органах власти.</p>
-  <p class="t">Залог результата — люди: специалисты в области земельно-имущественных отношений, кадастра, землеустройства, оценки, проектирования, геодезии и картографии.</p></div></div></section>
+<section><div class="container"><div class="sh"><div class="sh-label"><span class="label">О компании</span></div>
+  <div><div class="sh-title"><h2 class="h2" style="max-width:760px">Стабильный и профессиональный <span class="mute">исполнитель с 2011 года</span></h2></div></div></div>
+  <div class="about-text">
+    <p class="lead">Компания ООО «Геосервис» основана 22 декабря 2011 года в Санкт-Петербурге и за годы работы зарекомендовала себя как стабильный и профессиональный исполнитель в области инженерных изысканий, кадастровых и оценочных работ при проектировании, строительстве и эксплуатации объектов транспортной инфраструктуры и промышленных объектов.</p>
+    <div class="stack-24">
+      <p class="t">Мы обладаем всеми необходимыми лицензиями и допусками саморегулируемых организаций, материальной базой, программным обеспечением и, главное, командой высококвалифицированных специалистов в области кадастра, геодезии, картографии, инженерных изысканий и земельно-имущественных отношений. Именно кадровый потенциал — основа нашей репутации и залог стабильного развития.</p>
+      <p class="t">«Геосервис» сотрудничает как с государственными структурами, так и с частными организациями. При реализации проектов мы обеспечиваем максимально продуктивное взаимодействие для достижения конечных целей заказчика. География нашей работы охватывает десятки регионов России — от Калининграда до Дальнего Востока, включая новые территории: ДНР, ЛНР, Запорожскую и Херсонскую области.</p>
+    </div>
+  </div>
+  <p class="h3 about-quote">Доверяя нам, вы получаете не просто исполнителя, а компетентного партнёра, который берёт на себя ответственность как за результат порученных работ, так и за достижение главных целей проекта.</p></div></section>
 <section><div class="container"><div class="stats"><div><div class="num">15</div><p class="s mt-16">лет на рынке</p></div><div><div class="num">80+</div><p class="s mt-16">госконтрактов</p></div><div><div class="num">51</div><p class="s mt-16">проект в портфолио</p></div><div><div class="num">35</div><p class="s mt-16">отзывов и благодарностей</p></div></div></div></section>
 <section><div class="container"><div class="sh"><div class="sh-label"><span class="label">Подразделения</span></div>
   <div><div class="sh-title"><h2 class="h2" style="max-width:760px">Шесть подразделений <span class="mute">под задачи проекта</span></h2></div></div></div><div class="g3"><div class="card stack-16" style="min-height:220px;display:flex;flex-direction:column"><span class="br">01</span><h3 class="h4">Департамент инженерных изысканий</h3><p class="s" style="margin-top:auto">Геодезические, геологические, экологические и гидрометеорологические изыскания.</p></div><div class="card stack-16" style="min-height:220px;display:flex;flex-direction:column"><span class="br">02</span><h3 class="h4">Департамент градостроительного проектирования</h3><p class="s" style="margin-top:auto">ППТ, ПМТ, генпланы, правила землепользования и застройки.</p></div><div class="card stack-16" style="min-height:220px;display:flex;flex-direction:column"><span class="br">03</span><h3 class="h4">Департамент реализации проектов землеустройства</h3><p class="s" style="margin-top:auto">Оформление прав на землю, изъятие, сервитуты, ЗОУИТ.</p></div><div class="card stack-16" style="min-height:220px;display:flex;flex-direction:column"><span class="br">04</span><h3 class="h4">Отдел кадастровых инженеров</h3><p class="s" style="margin-top:auto">Межевые и технические планы, кадастровый учёт, границы в ЕГРН.</p></div><div class="card stack-16" style="min-height:220px;display:flex;flex-direction:column"><span class="br">05</span><h3 class="h4">Отдел оценки недвижимости</h3><p class="s" style="margin-top:auto">Рыночная оценка, оценка для изъятия и возмещения убытков.</p></div><div class="card stack-16" style="min-height:220px;display:flex;flex-direction:column"><span class="br">06</span><h3 class="h4">Юридический отдел</h3><p class="s" style="margin-top:auto">Сопровождение в органах власти и судах на всех этапах проекта.</p></div></div></div></section>
 <section><div class="container"><div class="sh"><div class="sh-label"><span class="label">История</span></div>
   <div><div class="sh-title"><h2 class="h2" style="max-width:760px">Ключевые даты</h2></div></div></div><div class="flags-row"></div><div class="tl"><div class="tl-i"><span class="tl-n">01</span><p class="tl-y">2011</p><p class="s">Основание компании в Санкт-Петербурге</p></div><div class="tl-i"><span class="tl-n">02</span><p class="tl-y">2014</p><p class="s">Первые муниципальные контракты в Ленинградской области</p></div><div class="tl-i"><span class="tl-n">03</span><p class="tl-y">2016</p><p class="s">Сотрудничество с ФКУ Упрдор «Северо-Запад»</p></div><div class="tl-i"><span class="tl-n">04</span><p class="tl-y">2020</p><p class="s">50+ реализованных проектов</p></div><div class="tl-i now"><span class="tl-n">05</span><p class="tl-y">2026</p><p class="s">29 регионов работ</p></div></div><div class="g4 mt-56"><div class="stack-12"><div class="ph " style="height:340px">Фото специалиста</div><h3 class="h4">Имя Фамилия</h3><p class="s">Генеральный директор</p></div><div class="stack-12"><div class="ph " style="height:340px">Фото специалиста</div><h3 class="h4">Имя Фамилия</h3><p class="s">Руководитель департамента изысканий</p></div><div class="stack-12"><div class="ph " style="height:340px">Фото специалиста</div><h3 class="h4">Имя Фамилия</h3><p class="s">Главный кадастровый инженер</p></div><div class="stack-12"><div class="ph " style="height:340px">Фото специалиста</div><h3 class="h4">Имя Фамилия</h3><p class="s">Руководитель юридического отдела</p></div></div></div></section>
 <section><div class="container"><div class="sh"><div class="sh-label"><span class="label">География</span></div>
-  <div><div class="sh-title"><h2 class="h2" style="max-width:760px">Регионы работ</h2></div><p class="t mt-24" style="max-width:640px">Наши специалисты работали в 29 регионах — от Калининградской области до Камчатки.</p></div></div><div class="map">
+  <div><div class="sh-title"><h2 class="h2" style="max-width:760px">Регионы работ</h2></div><p class="t mt-24" style="max-width:640px">Десятки регионов России — от Калининграда до Дальнего Востока, включая ДНР, ЛНР, Запорожскую и Херсонскую области.</p></div></div><div class="map">
   <div class="ph" style="position:absolute;inset:0;border-radius:0;background:#E2E2E0;align-items:flex-end;justify-content:flex-start;padding:28px">Векторная карта России · регионы работ подсвечены</div>
   <div style="position:absolute;left:10.00%;top:7.14%;width:51.67%;height:83.93%;;border-radius:40% 60% 50% 50%;background:#D3D3D1"></div>
   <div style="position:absolute;left:43.33%;top:23.21%;width:51.67%;height:67.86%;;border-radius:50% 40% 50% 60%;background:#DADAD8"></div>

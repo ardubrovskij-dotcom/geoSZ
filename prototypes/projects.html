@@ -474,6 +474,49 @@ section.tight { padding-top: 64px; }
 .logo-ph img { max-width: 70%; max-height: 48px; object-fit: contain; filter: grayscale(1); opacity: .85; }
 .logo-ph img + span { display: none; }
 
+/* страница проекта: переключатель вариантов */
+.crumbs-row { align-items: center; flex-wrap: wrap; gap: 12px; }
+.vswitch { display: inline-flex; align-items: center; gap: 4px; padding: 4px; margin-top: 24px; border: 1px solid var(--line); border-radius: 100px; background: #fff; }
+.vswitch .xs { padding: 0 10px 0 12px; }
+.vswitch a { display: inline-flex; gap: 8px; align-items: center; height: 32px; padding: 0 14px; border-radius: 100px; font-size: 13px; color: var(--soft); }
+.vswitch a b { font-weight: 600; color: var(--ink); }
+.vswitch a.on { background: var(--ink); color: #fff; }
+.vswitch a.on b { color: #fff; }
+/* вариант А: «О проекте» */
+.about-done { border-top: 1px solid var(--line); padding-top: 32px; display: grid; grid-template-columns: 300px 1fr; gap: 40px; }
+.about-done ul { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.about-done li { position: relative; padding-left: 28px; font-size: 16px; line-height: 1.55; }
+.about-done li::before { content: "—"; position: absolute; left: 0; color: var(--muted); }
+/* вариант Б: раскрывающиеся этапы */
+.stages { border-top: 1px solid var(--line); }
+.stage { border-bottom: 1px solid var(--line); }
+.stage summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 140px 1fr 1fr 44px; gap: 24px; align-items: center; padding: 28px 0; }
+.stage summary::-webkit-details-marker { display: none; }
+.stage summary .pm { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); position: relative; }
+.stage summary .pm::before, .stage summary .pm::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; background: var(--ink); transform: translate(-50%, -50%); }
+.stage summary .pm::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .2s; }
+.stage[open] summary .pm { background: var(--ink); border-color: var(--ink); }
+.stage[open] summary .pm::before { background: #fff; }
+.stage[open] summary .pm::after { transform: translate(-50%, -50%) rotate(0); background: #fff; }
+.stage summary:hover .h4 { text-decoration: underline; text-underline-offset: 4px; }
+.stage-body { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; padding: 0 68px 32px 164px; }
+/* О компании */
+.about-text { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 80px; }
+.about-quote { margin-top: 56px; padding: 32px 240px 0 0; border-top: 1px solid var(--line); }
+@media (max-width: 1024px) { .about-quote { padding-right: 0; } }
+@media (max-width: 1024px) {
+  .about-done, .about-text { grid-template-columns: 1fr; gap: 24px; }
+  .stage summary { grid-template-columns: 1fr 44px; row-gap: 8px; }
+  .stage summary .br, .stage summary .h4, .stage summary .s { grid-column: 1; }
+  .stage summary .pm { grid-column: 2; grid-row: 1 / 4; }
+  .stage-body { grid-template-columns: 1fr; padding: 0 0 28px; }
+}
+@media (max-width: 640px) {
+  .vswitch { width: 100%; flex-wrap: wrap; border-radius: 16px; }
+  .vswitch .xs { width: 100%; padding: 6px 10px 2px; }
+  .vswitch a { flex: 1; justify-content: center; }
+}
+
 .nav-extra { display: none; }
 /* ---------- мобильное меню ---------- */
 .burger { cursor: pointer; }

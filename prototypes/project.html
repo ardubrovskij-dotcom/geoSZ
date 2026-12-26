@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><title>Страница проекта — Геосервис · прототип</title>
+<html lang="ru"><head><meta charset="utf-8"><title>Страница проекта · вариант А — Геосервис · прототип</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -474,6 +474,49 @@ section.tight { padding-top: 64px; }
 .logo-ph img { max-width: 70%; max-height: 48px; object-fit: contain; filter: grayscale(1); opacity: .85; }
 .logo-ph img + span { display: none; }
 
+/* страница проекта: переключатель вариантов */
+.crumbs-row { align-items: center; flex-wrap: wrap; gap: 12px; }
+.vswitch { display: inline-flex; align-items: center; gap: 4px; padding: 4px; margin-top: 24px; border: 1px solid var(--line); border-radius: 100px; background: #fff; }
+.vswitch .xs { padding: 0 10px 0 12px; }
+.vswitch a { display: inline-flex; gap: 8px; align-items: center; height: 32px; padding: 0 14px; border-radius: 100px; font-size: 13px; color: var(--soft); }
+.vswitch a b { font-weight: 600; color: var(--ink); }
+.vswitch a.on { background: var(--ink); color: #fff; }
+.vswitch a.on b { color: #fff; }
+/* вариант А: «О проекте» */
+.about-done { border-top: 1px solid var(--line); padding-top: 32px; display: grid; grid-template-columns: 300px 1fr; gap: 40px; }
+.about-done ul { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.about-done li { position: relative; padding-left: 28px; font-size: 16px; line-height: 1.55; }
+.about-done li::before { content: "—"; position: absolute; left: 0; color: var(--muted); }
+/* вариант Б: раскрывающиеся этапы */
+.stages { border-top: 1px solid var(--line); }
+.stage { border-bottom: 1px solid var(--line); }
+.stage summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 140px 1fr 1fr 44px; gap: 24px; align-items: center; padding: 28px 0; }
+.stage summary::-webkit-details-marker { display: none; }
+.stage summary .pm { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); position: relative; }
+.stage summary .pm::before, .stage summary .pm::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; background: var(--ink); transform: translate(-50%, -50%); }
+.stage summary .pm::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .2s; }
+.stage[open] summary .pm { background: var(--ink); border-color: var(--ink); }
+.stage[open] summary .pm::before { background: #fff; }
+.stage[open] summary .pm::after { transform: translate(-50%, -50%) rotate(0); background: #fff; }
+.stage summary:hover .h4 { text-decoration: underline; text-underline-offset: 4px; }
+.stage-body { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; padding: 0 68px 32px 164px; }
+/* О компании */
+.about-text { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 80px; }
+.about-quote { margin-top: 56px; padding: 32px 240px 0 0; border-top: 1px solid var(--line); }
+@media (max-width: 1024px) { .about-quote { padding-right: 0; } }
+@media (max-width: 1024px) {
+  .about-done, .about-text { grid-template-columns: 1fr; gap: 24px; }
+  .stage summary { grid-template-columns: 1fr 44px; row-gap: 8px; }
+  .stage summary .br, .stage summary .h4, .stage summary .s { grid-column: 1; }
+  .stage summary .pm { grid-column: 2; grid-row: 1 / 4; }
+  .stage-body { grid-template-columns: 1fr; padding: 0 0 28px; }
+}
+@media (max-width: 640px) {
+  .vswitch { width: 100%; flex-wrap: wrap; border-radius: 16px; }
+  .vswitch .xs { width: 100%; padding: 6px 10px 2px; }
+  .vswitch a { flex: 1; justify-content: center; }
+}
+
 .nav-extra { display: none; }
 /* ---------- мобильное меню ---------- */
 .burger { cursor: pointer; }
@@ -548,13 +591,15 @@ body.cm-adding .cm-root, body.cm-adding .cm-root * { cursor: default !important;
   <nav class="nav"><a href="services.html" class="dd">Услуги</a><a href="industries.html" class="dd">Отрасли</a><a href="projects.html" class="">Проекты</a><a href="company.html" class="dd">О компании</a><a href="contacts.html" class="">Контакты</a><div class="nav-extra"><p class="h4">+7 (812) 456-71-96</p><p class="xs">Пн–Пт, 9:00–18:00</p><a class="btn btn-dark" href="form.html">Отправить задачу<span class="ar">→</span></a></div></nav>
   <div class="hdr-right"><div class="hdr-phone">+7 (812) 456-71-96<small>Пн–Пт, 9:00–18:00</small></div><a class="btn btn-dark btn-sm" href="form.html">Отправить задачу<span class="ar">→</span></a><span class="burger" aria-label="Меню"><i></i><i></i></span></div>
 </header></div>
-<div class="container"><div class="crumbs"><span>Главная</span><span>/</span><span>Проекты</span><span>/</span><span>Дорога к Германовскому скиту</span></div></div><section class="tight"><div class="container"><div class="stack-32">
+<div class="container"><div class="between crumbs-row"><div class="crumbs"><span>Главная</span><span>/</span><span>Проекты</span><span>/</span><span>Дорога к Германовскому скиту</span></div><div class="vswitch"><span class="xs">Вариант страницы</span><a href="project.html" class="on"><b>А</b>Блок «О проекте»</a><a href="project-b.html" class=""><b>Б</b>Раскрывающиеся этапы</a></div></div></div><section class="tight"><div class="container"><div class="stack-32">
   <div class="chips"><span class="chip">Республика Карелия</span><span class="chip">Дороги</span><span class="chip">2024</span></div>
   <h1 class="h1" style="max-width:1000px">Реконструкция автомобильной дороги «Подъезд к Германовскому скиту»</h1>
   <div class="cells c4"><div class="cell" style="min-height:0"><p class="xs">Регион</p><p class="h4 mt-16">Республика Карелия, Питкярантский район</p></div><div class="cell" style="min-height:0"><p class="xs">Отрасль</p><p class="h4 mt-16">Автомобильные дороги</p></div><div class="cell" style="min-height:0"><p class="xs">Услуги</p><p class="h4 mt-16">Комплекс инженерных изысканий</p></div><div class="cell" style="min-height:0"><p class="xs">Заказчик</p><p class="h4 mt-16">Генеральный проектировщик</p></div></div></div></div></section>
 <section class="tight"><div class="wide"><div class="ph " style="height:680px;border-radius:24px">Главное фото проекта · остров Сюскюянсаари</div></div></section>
 <section><div class="container"><div class="sh"><div class="sh-label"><span class="label">Задача</span></div>
   <div><div class="sh-title"><h2 class="h2" style="max-width:760px">Что требовалось заказчику</h2></div></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:40px"><p class="lead">Выполнить полный комплекс инженерных изысканий для реконструкции участков автомобильной дороги с повышением эксплуатационных показателей до II технической категории.</p><p class="t">Германовский скит — один из скитов Валаамского монастыря. Он расположен на острове Сюскюянсаари в Питкярантском районе Республики Карелия: работы велись с учётом особого статуса территории и ограниченной логистики.</p></div></div></section>
+<section><div class="container"><div class="sh"><div class="sh-label"><span class="label">О проекте</span></div>
+  <div><div class="sh-title"><h2 class="h2" style="max-width:760px">Сложности объекта <span class="mute">и как мы их решили</span></h2></div></div></div><p class="lead" style="max-width:860px">Изыскания на острове с особым статусом: территория Валаамского архипелага, где каждое вмешательство согласуется с монастырём и природоохранными органами, а доставка людей и техники зависит от навигации на Ладоге.</p><div class="g2 mt-56"><div class="card stack-12"><span class="br">01</span><h3 class="h4">Логистика</h3><p class="s">Постоянной дорожной связи с материком нет. Буровую установку, лабораторное оборудование и бригады доставляли по воде, окна полевых работ определяли навигация и погода на Ладожском озере.</p></div><div class="card stack-12"><span class="br">02</span><h3 class="h4">Особый статус территории</h3><p class="s">Объекты культурного наследия и особо охраняемая природная территория: ограничения по местам бурения, проездам техники и расчистке, согласование каждой точки с монастырём.</p></div><div class="card stack-12"><span class="br">03</span><h3 class="h4">Грунтовые условия</h3><p class="s">Чередование скальных выходов с переувлажнёнными и заторфованными участками, близкое залегание грунтовых вод. Для решений по земляному полотну нужно было точно оконтурить слабые грунты.</p></div><div class="card stack-12"><span class="br">04</span><h3 class="h4">Водные объекты</h3><p class="s">Трасса проходит вдоль береговой линии и пересекает водотоки: водоохранные зоны, режим уровней озера и подтопления определяли отметки и конструкцию водопропускных сооружений.</p></div></div><div class="about-done mt-56"><h3 class="h3">Что сделали</h3><ul><li>Программа изысканий выстроена под окна навигации: все полевые работы — одним выездом, бригады разных видов изысканий работали параллельно.</li><li>Сеть скважин сгущена на участках слабых грунтов, лабораторные испытания выполнены в объёме, достаточном для расчёта земляного полотна.</li><li>Топографическая съёмка 1:500 полосы реконструкции с искусственными сооружениями и коммуникациями, аэрофотосъёмка для цифровой модели местности.</li><li>Экологические изыскания с фоновыми замерами и обоснованием мероприятий для особо охраняемой территории.</li></ul></div></div></section>
 <section><div class="container"><div class="sh"><div class="sh-label"><span class="label">Ход работ</span></div>
   <div><div class="sh-title"><h2 class="h2" style="max-width:760px">Этапы и принятые решения</h2></div></div></div><div class="rows"><div class="rowi" style="grid-template-columns:300px 1fr 1fr"><span class="br">Этап 01</span><h3 class="h4">Подготовка</h3><p class="s">Сбор исходных данных, программа изысканий, согласование с заказчиком.</p></div><div class="rowi" style="grid-template-columns:300px 1fr 1fr"><span class="br">Этап 02</span><h3 class="h4">Инженерно-геодезические изыскания</h3><p class="s">Топографическая съёмка 1:500 полосы реконструкции, съёмка искусственных сооружений.</p></div><div class="rowi" style="grid-template-columns:300px 1fr 1fr"><span class="br">Этап 03</span><h3 class="h4">Инженерно-геологические изыскания</h3><p class="s">Бурение скважин, отбор проб, лабораторные испытания грунтов.</p></div><div class="rowi" style="grid-template-columns:300px 1fr 1fr"><span class="br">Этап 04</span><h3 class="h4">Экологические и гидрометеорологические изыскания</h3><p class="s">Оценка состояния территории и водотоков с учётом особо охраняемого статуса острова.</p></div><div class="rowi" style="grid-template-columns:300px 1fr 1fr"><span class="br">Этап 05</span><h3 class="h4">Отчёты и экспертиза</h3><p class="s">Технические отчёты и сопровождение до положительного заключения.</p></div></div></div></section>
 <section><div class="container"><div class="dark band" style="padding:80px"><span class="label on-dark">Результат</span><h2 class="h2 mt-24" style="max-width:720px">Положительное заключение экспертизы <span class="mute">с первого раза</span></h2>

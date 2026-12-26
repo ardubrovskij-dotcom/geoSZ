@@ -470,6 +470,49 @@ section.tight { padding-top: 64px; }
 .logo-ph img { max-width: 70%; max-height: 48px; object-fit: contain; filter: grayscale(1); opacity: .85; }
 .logo-ph img + span { display: none; }
 
+/* страница проекта: переключатель вариантов */
+.crumbs-row { align-items: center; flex-wrap: wrap; gap: 12px; }
+.vswitch { display: inline-flex; align-items: center; gap: 4px; padding: 4px; margin-top: 24px; border: 1px solid var(--line); border-radius: 100px; background: #fff; }
+.vswitch .xs { padding: 0 10px 0 12px; }
+.vswitch a { display: inline-flex; gap: 8px; align-items: center; height: 32px; padding: 0 14px; border-radius: 100px; font-size: 13px; color: var(--soft); }
+.vswitch a b { font-weight: 600; color: var(--ink); }
+.vswitch a.on { background: var(--ink); color: #fff; }
+.vswitch a.on b { color: #fff; }
+/* вариант А: «О проекте» */
+.about-done { border-top: 1px solid var(--line); padding-top: 32px; display: grid; grid-template-columns: 300px 1fr; gap: 40px; }
+.about-done ul { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.about-done li { position: relative; padding-left: 28px; font-size: 16px; line-height: 1.55; }
+.about-done li::before { content: "—"; position: absolute; left: 0; color: var(--muted); }
+/* вариант Б: раскрывающиеся этапы */
+.stages { border-top: 1px solid var(--line); }
+.stage { border-bottom: 1px solid var(--line); }
+.stage summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 140px 1fr 1fr 44px; gap: 24px; align-items: center; padding: 28px 0; }
+.stage summary::-webkit-details-marker { display: none; }
+.stage summary .pm { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); position: relative; }
+.stage summary .pm::before, .stage summary .pm::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; background: var(--ink); transform: translate(-50%, -50%); }
+.stage summary .pm::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .2s; }
+.stage[open] summary .pm { background: var(--ink); border-color: var(--ink); }
+.stage[open] summary .pm::before { background: #fff; }
+.stage[open] summary .pm::after { transform: translate(-50%, -50%) rotate(0); background: #fff; }
+.stage summary:hover .h4 { text-decoration: underline; text-underline-offset: 4px; }
+.stage-body { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; padding: 0 68px 32px 164px; }
+/* О компании */
+.about-text { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 80px; }
+.about-quote { margin-top: 56px; padding: 32px 240px 0 0; border-top: 1px solid var(--line); }
+@media (max-width: 1024px) { .about-quote { padding-right: 0; } }
+@media (max-width: 1024px) {
+  .about-done, .about-text { grid-template-columns: 1fr; gap: 24px; }
+  .stage summary { grid-template-columns: 1fr 44px; row-gap: 8px; }
+  .stage summary .br, .stage summary .h4, .stage summary .s { grid-column: 1; }
+  .stage summary .pm { grid-column: 2; grid-row: 1 / 4; }
+  .stage-body { grid-template-columns: 1fr; padding: 0 0 28px; }
+}
+@media (max-width: 640px) {
+  .vswitch { width: 100%; flex-wrap: wrap; border-radius: 16px; }
+  .vswitch .xs { width: 100%; padding: 6px 10px 2px; }
+  .vswitch a { flex: 1; justify-content: center; }
+}
+
 .nav-extra { display: none; }
 /* ---------- мобильное меню ---------- */
 .burger { cursor: pointer; }
@@ -540,7 +583,7 @@ body.cm-adding .cm-root, body.cm-adding .cm-root * { cursor: default !important;
 </style></head>
 <body><div class="container" style="padding:80px 0 120px"><span class="label">Прототип · 1440 / 1200 · монохром</span>
 <h1 class="h1 mt-24">ГеоСервис — страницы</h1><p class="t mt-24" style="max-width:640px">Пунктирные метки — вопросы на согласование и блоки, скрытые при запуске. Серые плашки — места под фото и графику.</p>
-<div class="g4 idx mt-56"><a class="card" href="index.html"><span class="br">01</span><span class="h4">Главная</span><span class="xs">index.html</span></a><a class="card" href="services.html"><span class="br">02</span><span class="h4">Услуги</span><span class="xs">services.html</span></a><a class="card" href="industries.html"><span class="br">03</span><span class="h4">Отраслевые решения</span><span class="xs">industries.html</span></a><a class="card" href="projects.html"><span class="br">04</span><span class="h4">Проекты</span><span class="xs">projects.html</span></a><a class="card" href="company.html"><span class="br">05</span><span class="h4">О компании</span><span class="xs">company.html</span></a><a class="card" href="reviews.html"><span class="br">06</span><span class="h4">Отзывы и благодарности</span><span class="xs">reviews.html</span></a><a class="card" href="licenses.html"><span class="br">07</span><span class="h4">Лицензии и СРО</span><span class="xs">licenses.html</span></a><a class="card" href="vacancies.html"><span class="br">08</span><span class="h4">Вакансии</span><span class="xs">vacancies.html</span></a><a class="card" href="contacts.html"><span class="br">09</span><span class="h4">Контакты</span><span class="xs">contacts.html</span></a><a class="card" href="service.html"><span class="br">10</span><span class="h4">Страница услуги</span><span class="xs">service.html</span></a><a class="card" href="industry.html"><span class="br">11</span><span class="h4">Страница отрасли</span><span class="xs">industry.html</span></a><a class="card" href="project.html"><span class="br">12</span><span class="h4">Страница проекта</span><span class="xs">project.html</span></a><a class="card" href="form.html"><span class="br">13</span><span class="h4">Общая форма заявки</span><span class="xs">form.html</span></a><a class="card" href="shared.html"><span class="br">14</span><span class="h4">Общие элементы</span><span class="xs">shared.html</span></a></div></div><script>/* ГеоСервис · прототип: мобильное меню и комментарии */
+<div class="g4 idx mt-56"><a class="card" href="index.html"><span class="br">01</span><span class="h4">Главная</span><span class="xs">index.html</span></a><a class="card" href="services.html"><span class="br">02</span><span class="h4">Услуги</span><span class="xs">services.html</span></a><a class="card" href="industries.html"><span class="br">03</span><span class="h4">Отраслевые решения</span><span class="xs">industries.html</span></a><a class="card" href="projects.html"><span class="br">04</span><span class="h4">Проекты</span><span class="xs">projects.html</span></a><a class="card" href="company.html"><span class="br">05</span><span class="h4">О компании</span><span class="xs">company.html</span></a><a class="card" href="reviews.html"><span class="br">06</span><span class="h4">Отзывы и благодарности</span><span class="xs">reviews.html</span></a><a class="card" href="licenses.html"><span class="br">07</span><span class="h4">Лицензии и СРО</span><span class="xs">licenses.html</span></a><a class="card" href="vacancies.html"><span class="br">08</span><span class="h4">Вакансии</span><span class="xs">vacancies.html</span></a><a class="card" href="contacts.html"><span class="br">09</span><span class="h4">Контакты</span><span class="xs">contacts.html</span></a><a class="card" href="service.html"><span class="br">10</span><span class="h4">Страница услуги</span><span class="xs">service.html</span></a><a class="card" href="industry.html"><span class="br">11</span><span class="h4">Страница отрасли</span><span class="xs">industry.html</span></a><a class="card" href="project.html"><span class="br">12</span><span class="h4">Страница проекта · вариант А</span><span class="xs">project.html</span></a><a class="card" href="project-b.html"><span class="br">13</span><span class="h4">Страница проекта · вариант Б</span><span class="xs">project-b.html</span></a><a class="card" href="form.html"><span class="br">14</span><span class="h4">Общая форма заявки</span><span class="xs">form.html</span></a><a class="card" href="shared.html"><span class="br">15</span><span class="h4">Общие элементы</span><span class="xs">shared.html</span></a></div></div><script>/* ГеоСервис · прототип: мобильное меню и комментарии */
 (function () {
   var PAGE = (location.pathname.split('/').pop() || 'index.html');
   var KEY = 'geo-comments-v1', NAMEKEY = 'geo-comments-author';
