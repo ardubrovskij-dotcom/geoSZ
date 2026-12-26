@@ -10,7 +10,7 @@ def C(html):
 def services():
     cards = ""
     for i, (n, sub, d, term) in enumerate(SERVICES):
-        cards += f'''<a class="card" href="service.html" style="padding:0;overflow:hidden;display:flex;flex-direction:column">
+        cards += f'''<a class="card" href="{"service-osv.html" if i == 1 else "service.html"}" style="padding:0;overflow:hidden;display:flex;flex-direction:column">
   <div style="padding:28px;display:flex;flex-direction:column;gap:16px;flex:1">
     <div class="between" style="align-items:flex-start;margin-bottom:24px">{icon(SERVICE_ICONS[i])}<span class="br">{i + 1:02d}</span></div>
     <h3 class="h4" style="min-height:50px">{n}</h3>{chips(sub, "sm")}<p class="s">{d}</p>
@@ -27,11 +27,11 @@ def industries():
     cards = "".join(f'''<a class="card" href="industry.html" style="padding:0;overflow:hidden;display:grid;grid-template-columns:1fr 1fr">
   {ph("Фото отрасли", "height:340px;border-radius:0")}
   <div style="padding:32px;display:flex;flex-direction:column;gap:16px"><span class="br">{i + 1:02d}</span><h3 class="h3">{n}</h3><p class="s">{d}</p>
-  <div style="margin-top:auto"><span class="link">Страница отрасли {AR}</span></div></div></a>''' for i, (n, d) in enumerate(INDUSTRIES))
-    body = C(crumbs("Главная", "Отраслевые решения") + ptitle("Отраслевые решения", "Подбираем состав работ под специфику объекта и требования отраслевых заказчиков.")) + \
+  <div style="margin-top:auto"><span class="link">Проекты и решения {AR}</span></div></div></a>''' for i, (n, d) in enumerate(INDUSTRIES))
+    body = C(crumbs("Главная", "Отраслевой опыт") + ptitle("Отраслевой опыт", "Выберите отрасль, чтобы посмотреть реализованные проекты и применённые решения.")) + \
         f'''<section class="tight">{C(f'<div class="flags-row">{flag("Не фиксируем названия и количество отраслей до ответа заказчика")}{flag("Каталог или только вход в страницы отраслей — уточнить")}</div><div class="g2">{cards}</div>')}</section>''' + \
         request_form()
-    return page("industries", "Отраслевые решения", body)
+    return page("industries", "Отраслевой опыт", body)
 
 
 # ---------------- Проекты ----------------
@@ -231,9 +231,9 @@ def industry():
     how = [("Отправляете задачу", "Телефон, ИНН и ТЗ — через форму или на почту"), ("Считаем стоимость", "Предварительный расчёт в течение 1–2 рабочих дней"),
            ("Работаем на месте", "Выездные бригады и взаимодействие с администрациями — без вашей команды"), ("Передаём результат", "Документы в электронном виде и на бумаге, сопровождаем экспертизу")]
     hw = "".join(f'<div class="card" style="display:grid;grid-template-columns:160px 1fr;gap:24px;align-items:center">{ph("Фото", "height:140px")}<div class="stack-12"><span class="br">{i + 1:02d}</span><h3 class="h4">{a}</h3><p class="s">{b}</p></div></div>' for i, (a, b) in enumerate(how))
-    body = C(crumbs("Главная", "Отраслевые решения", n)) + f'''<section class="tight"><div class="wide"><div class="hero" style="height:640px">
+    body = C(crumbs("Главная", "Отраслевой опыт", n)) + f'''<section class="tight"><div class="wide"><div class="hero" style="height:640px">
   {ph("Фото: автомобильная дорога, аэросъёмка")}
-  <div class="hero-in" style="top:80px;bottom:auto;grid-template-columns:1fr"><div class="stack-24">{label("Отраслевое решение", True)}<h1 class="h1" style="max-width:820px">{n}</h1></div></div>
+  <div class="hero-in" style="top:80px;bottom:auto;grid-template-columns:1fr"><div class="stack-24">{label("Отраслевой опыт", True)}<h1 class="h1" style="max-width:820px">{n}</h1></div></div>
   <div class="hero-in" style="grid-template-columns:1fr auto"><p class="lead" style="max-width:600px;color:rgba(255,255,255,.72)">Изыскания, документация по планировке и оформление земли для реконструкции и строительства дорог регионального и федерального значения.</p>
     <div class="row">{btn("Отправить задачу", "light", href="form.html")}</div></div></div></div></section>
 <section>{C(sh("Задачи заказчиков", "С чем к нам обращаются", "дорожники", flag("Содержание предоставляет / подтверждает заказчик")) + f'<div class="cells c3">{tc}</div>')}</section>
@@ -404,5 +404,59 @@ def shared():
     return page("shared", "Общие элементы", body)
 
 
-BUILDERS = dict(**{"project-b": project_b}, services=services, industries=industries, projects=projects, company=company, reviews=reviews, licenses=licenses,
+# ---------------- Услуга: освобождение территории (по макету pptx) ----------------
+OSV_STEPS = [("Анализ территории и правовых оснований", "Изучаем документацию по планировке, сведения ЕГРН и основания для изъятия или сервитута."),
+             ("Выявление правообладателей", "Устанавливаем собственников, арендаторов и иных правообладателей всех затрагиваемых участков и объектов."),
+             ("Подготовка и получение решений об изъятии, установлении публичного сервитута", "Готовим ходатайства и пакеты документов, сопровождаем их в уполномоченном органе."),
+             ("Публикация решения и уведомления", "Организуем публикацию решения и направляем уведомления правообладателям."),
+             ("Кадастровое обеспечение", "Межевые и технические планы, раздел и образование участков, постановка на учёт."),
+             ("Оценка возмещения и экспертиза СРО*", "Определяем размер возмещения и убытков, при необходимости проводим экспертизу отчёта в СРО."),
+             ("Проекты соглашений и направление", "Готовим проекты соглашений об изъятии и направляем их правообладателям."),
+             ("Переговоры, подписание и регистрация прав", "Ведём переговоры с собственниками, подписываем соглашения и регистрируем права.")]
+
+
+def service_osv():
+    n, sub, d, term = SERVICES[1]
+    n = "Освобождение территории строительства, оформление прав на занимаемые земельные участки"
+    steps = "".join(f'<div class="card stack-16" style="min-height:220px"><span class="br">{i + 1:02d}</span><h3 class="h4">{a}</h3><p class="xs">{b}</p></div>' for i, (a, b) in enumerate(OSV_STEPS))
+    pc = "".join(project_card(p, 260) for p in PROJECTS[-3:])
+    body = C(crumbs("Главная", "Услуги", "Освобождение территории строительства")) + f'''<section class="tight">{C(f"""<div class="ptitle ptitle-wide" style="padding-top:24px">
+  <div class="stack-24">{label("Услуга 02")}<h1 class="h1">{n}</h1>{chips(sub, "sm")}</div>
+  <div class="stack-24"><p class="t" style="color:var(--ink)">Комплексное сопровождение процедур изъятия земельных участков для государственных и муниципальных нужд.</p>
+    <div class="row">{btn("Отправить задачу", href="form.html")}</div></div></div>
+  <div class="cells c3 mt-56" style="border-top:1px solid var(--line)"><div class="cell" style="min-height:0;padding-bottom:0;border-bottom:0"><p class="h4">{term}</p><p class="xs mt-16">срок</p></div><div class="cell" style="min-height:0;padding-bottom:0;border-bottom:0"><p class="h4">Изъятие · сервитут</p><p class="xs mt-16">основание</p></div><div class="cell" style="min-height:0;padding-bottom:0;border-bottom:0"><p class="h4">44-ФЗ, 223-ФЗ</p><p class="xs mt-16">работаем по контрактам</p></div></div>""")}</section>
+<section>{C(sh("Состав и этапы", "8 шагов", "от анализа территории до регистрации прав") + f'<div class="g4">{steps}</div>' +
+  f'''<div class="dark band mt-40" style="padding:48px 56px;display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:start">{label("Результат для заказчика", True)}<p class="h3">Распорядительные акты органов власти, соглашения с собственниками земельных участков, отчёты об оценке, зарегистрированные права</p></div>
+  <p class="xs mt-24">* Экспертиза отчёта СРО — при необходимости. Решение об изъятии принимает уполномоченный орган. Процедуры зависят от основания изъятия.</p>''')}</section>
+<section>{C(sh("Проекты", "Проекты по услуге", "", f'<a class="link" href="projects.html">Все проекты {AR}</a>') + f'<div class="g3">{pc}</div>')}</section>
+{request_form()}'''
+    return page("service-osv", "Освобождение территории строительства", body)
+
+
+# ---------------- Оснащение (заготовка) ----------------
+def equipment():
+    eq = [("Спутниковое оборудование", "ГНСС-приёмники для создания опорных сетей и топографической съёмки."),
+          ("Лазерное сканирование", "Мобильные и наземные лазерные сканеры для протяжённых и закрытых для полётов территорий."),
+          ("Беспилотники", "БПЛА для аэрофотосъёмки, ортофотопланов и цифровых моделей рельефа."),
+          ("Геодезические приборы", "Электронные тахеометры и нивелиры для съёмки и выноса границ в натуру."),
+          ("Буровая техника", "Установки для колонкового и зондировочного бурения, в том числе на скальных грунтах."),
+          ("Программное обеспечение", "Камеральная обработка, ГИС и подготовка документов для ЕГРН.")]
+    cards = "".join(f'<div class="card" style="padding:0;overflow:hidden;display:flex;flex-direction:column">{ph("Фото оборудования", "height:240px;border-radius:0")}<div style="padding:28px" class="stack-12"><span class="br">{i + 1:02d}</span><h3 class="h4">{a}</h3><p class="s">{b}</p></div></div>' for i, (a, b) in enumerate(eq))
+    body = C(crumbs("Главная", "Оснащение") + ptitle("Оснащение", "Собственный парк оборудования и программного обеспечения для полевых и камеральных работ.")) + \
+        f'''<section class="tight">{C(f'<div class="g3">{cards}</div>')}</section>''' + request_form()
+    return page("equipment", "Оснащение", body)
+
+
+# ---------------- Новости (заготовка) ----------------
+def news():
+    items = [("Проекты", "Заголовок новости о завершённом проекте в одну-две строки"), ("Компания", "Заголовок новости о компании в одну-две строки"),
+             ("Отрасль", "Заголовок отраслевой новости в одну-две строки"), ("Проекты", "Заголовок новости о завершённом проекте в одну-две строки"),
+             ("Компания", "Заголовок новости о компании в одну-две строки"), ("Отрасль", "Заголовок отраслевой новости в одну-две строки")]
+    cards = "".join(f'<a class="card" href="#" style="padding:0;overflow:hidden;display:flex;flex-direction:column">{ph("Фото новости", "height:220px;border-radius:0")}<div style="padding:28px" class="stack-12"><p class="xs">ДД.ММ.ГГГГ · {t}</p><h3 class="h4">{h}</h3><p class="s">Короткий анонс: два-три предложения о сути новости.</p></div></a>' for t, h in items)
+    body = C(crumbs("Главная", "Новости") + ptitle("Новости", "События компании, завершённые проекты и изменения в отрасли.")) + \
+        f'''<section class="tight">{C(f'<div class="g3">{cards}</div><div class="mt-56" style="display:flex;justify-content:center">{btn("Показать ещё", "outline", arrow="↓")}</div>')}</section>'''
+    return page("news", "Новости", body)
+
+
+BUILDERS = dict(**{"project-b": project_b, "service-osv": service_osv}, equipment=equipment, news=news, services=services, industries=industries, projects=projects, company=company, reviews=reviews, licenses=licenses,
                 vacancies=vacancies, contacts=contacts, service=service, industry=industry, project=project, form=form, shared=shared)

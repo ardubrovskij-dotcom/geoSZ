@@ -95,12 +95,13 @@ section.tight { padding-top: 64px; }
 .logo { font-size: 18px; font-weight: 700; letter-spacing: .06em; display: inline-flex; align-items: center; gap: 10px; }
 .logo i { width: 28px; height: 28px; border-radius: 50%; border: 2px solid currentColor; position: relative; display: inline-block; }
 .logo i::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: currentColor; }
-.nav { display: flex; gap: 28px; font-size: 14px; }
+.nav { display: flex; gap: 18px; font-size: 14px; white-space: nowrap; }
+.hdr { gap: 20px; }
 .nav a { display: inline-flex; align-items: center; gap: 6px; }
 .nav a.active { font-weight: 600; }
 .nav .dd::after { content: "▾"; font-size: 10px; color: var(--muted); }
-.hdr-right { display: flex; align-items: center; gap: 24px; }
-.hdr-phone { font-size: 15px; font-weight: 500; text-align: right; line-height: 1.2; }
+.hdr-right { display: flex; align-items: center; gap: 16px; }
+.hdr-phone { font-size: 15px; font-weight: 500; text-align: right; line-height: 1.2; white-space: nowrap; }
 .hdr-phone small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
 .hdr.on-dark .hdr-phone small { color: rgba(255,255,255,.6); }
 
@@ -294,10 +295,12 @@ section.tight { padding-top: 64px; }
 .hero .hero-in { left: max(24px, 7%); right: max(24px, 7%); }
 
 /* ---------- ноутбук ≤1280 ---------- */
+@media (max-width: 1439px) { .hdr-phone { display: none; } }
 @media (max-width: 1280px) {
-  .nav { gap: 20px; }
+  .nav { gap: 16px; }
   .hdr-phone { display: none; }
 }
+@media (max-width: 1200px) { .nav { gap: 12px; font-size: 13px; } }
 
 /* ---------- планшет ≤1024 ---------- */
 @media (max-width: 1024px) {
@@ -588,7 +591,7 @@ body.cm-adding .cm-root, body.cm-adding .cm-root * { cursor: default !important;
 <body>
 <div class="container"><header class="hdr">
   <a class="logo" href="index.html"><i></i>ГЕОСЕРВИС</a>
-  <nav class="nav"><a href="services.html" class="dd">Услуги</a><a href="industries.html" class="dd">Отрасли</a><a href="projects.html" class="">Проекты</a><a href="company.html" class="dd">О компании</a><a href="contacts.html" class="">Контакты</a><div class="nav-extra"><p class="h4">+7 (812) 456-71-96</p><p class="xs">Пн–Пт, 9:00–18:00</p><a class="btn btn-dark" href="form.html">Отправить задачу<span class="ar">→</span></a></div></nav>
+  <nav class="nav"><a href="company.html" class="dd">О компании</a><a href="services.html" class="dd">Услуги</a><a href="industries.html" class="dd">Отраслевой опыт</a><a href="projects.html" class="">Проекты</a><a href="equipment.html" class="">Оснащение</a><a href="news.html" class="">Новости</a><a href="contacts.html" class="">Контакты</a><div class="nav-extra"><p class="h4">+7 (812) 456-71-96</p><p class="xs">Пн–Пт, 9:00–18:00</p><a class="btn btn-dark" href="form.html">Отправить задачу<span class="ar">→</span></a></div></nav>
   <div class="hdr-right"><div class="hdr-phone">+7 (812) 456-71-96<small>Пн–Пт, 9:00–18:00</small></div><a class="btn btn-dark btn-sm" href="form.html">Отправить задачу<span class="ar">→</span></a><span class="burger" aria-label="Меню"><i></i><i></i></span></div>
 </header></div>
 <div class="container"><div class="crumbs"><span>Компоненты</span><span>/</span><span>Общая форма заявки</span></div><div class="ptitle"><h1 class="h1">Общая форма заявки</h1><div class="stack-24"><p class="t">Общий компонент, не отдельная страница. Кнопки на страницах открывают форму в модальном окне или ведут к блоку заявки.</p></div></div></div><section class="tight"><div class="container"><div class="g2" style="row-gap:48px"><div><div class="state-cap">01 · Пустая</div><div class="card" style="padding:40px" >
@@ -645,7 +648,7 @@ body.cm-adding .cm-root, body.cm-adding .cm-root * { cursor: default !important;
   <div class="cols">
     <div class="stack-24"><a class="logo" href="index.html"><i></i>ГЕОСЕРВИС</a>
       <p class="s" style="color:rgba(255,255,255,.55);max-width:240px">Инженерные изыскания и имущественно-правовое сопровождение инфраструктурных проектов</p></div>
-    <div><h6>Разделы</h6><ul><li>Услуги</li><li>Отраслевые решения</li><li>Проекты</li><li>О компании</li><li>Отзывы и благодарности</li><li>Лицензии и СРО</li></ul></div>
+    <div><h6>Разделы</h6><ul><li>Услуги</li><li>Отраслевой опыт</li><li>Проекты</li><li>Оснащение</li><li>Новости</li><li>О компании</li><li>Отзывы и благодарности</li><li>Лицензии и СРО</li></ul></div>
     <div><h6>Карьера</h6><ul><li>Вакансии</li><li>Молодым специалистам</li></ul>
       <h6 style="margin-top:32px">Реквизиты</h6><ul class="s" style="color:rgba(255,255,255,.62)"><li>ООО «Геосервис»</li><li>ИНН 0000000000</li><li>ОГРН 0000000000000</li></ul></div>
     <div class="stack-16"><h6>Контакты</h6>

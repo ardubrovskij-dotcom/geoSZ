@@ -31,9 +31,10 @@ def home():
   {ph("Фото / видео: аэросъёмка линейного объекта, работа изыскателей в поле")}
   {header("", True)}
   <div class="hero-in" style="grid-template-columns:1fr auto">
-    <div class="stack-24"><h1 class="h1" style="font-size:60px;max-width:900px">Изыскания и землеустройство для инфраструктурных проектов</h1>
-      <p class="lead" style="max-width:560px;color:rgba(255,255,255,.72)">Работаем на месте по всему Северо-Западу — вашей команде не нужно выезжать.</p></div>
-    {btn("Отправить задачу", "light", href="form.html")}
+    <div class="stack-24"><p class="xs" style="color:rgba(255,255,255,.72);letter-spacing:.06em;text-transform:uppercase">Инженерные изыскания · Землеустройство · ДПТ</p>
+      <h1 class="h1" style="font-size:60px;max-width:960px">Инженерные изыскания и имущественно-правовое сопровождение проектов</h1>
+      <p class="lead" style="max-width:600px;color:rgba(255,255,255,.72)">Для проектирования, строительства и эксплуатации инфраструктурных и промышленных объектов</p></div>
+    {btn("Наши услуги", "light", href="services.html")}
   </div></div></div>'''
 
     TOP = [(2, ["Геодезия, геология, экология, гидрометеорология", "Сопровождение до положительного заключения экспертизы"]),
@@ -51,7 +52,7 @@ def home():
     <h3 class="h3" style="max-width:480px;padding-right:40px">{n}</h3>
     <p class="t mt-24" style="max-width:460px;color:var(--ink)">{d}</p>
     <div class="mt-24" style="display:flex;flex-direction:column;gap:6px">{fx}</div>
-    <div style="margin-top:auto;padding-top:40px">{btn("Подробнее", "light", arrow="", href="service.html")}</div></div>'''
+    <div style="margin-top:auto;padding-top:40px">{btn("Подробнее", "light", arrow="", href=("service-osv.html" if idx == 1 else "service.html"))}</div></div>'''
 
     def wide(idx, facts, photo_left=False):
         n = SERVICES[idx][0]
@@ -72,9 +73,9 @@ def home():
     ICONS = INDUSTRY_ICONS
     ind_cards = "".join(f'''<a class="card ind-card" href="industry.html">
   <div class="ind-top"><span class="ind-ico"><svg viewBox="0 0 32 32">{ICONS[i % len(ICONS)]}</svg></span><span class="round-ar">{AR}</span></div>
-  <h3 class="h4">{n}</h3><p class="s">{d}</p></a>''' for i, (n, d) in enumerate(INDUSTRIES))
+  <h3 class="h4">{n}</h3><p class="xs">{d}</p></a>''' for i, (n, d) in enumerate(INDUSTRIES))
     industries = f'''<section><div class="container">
-  {sh("Отраслевые решения", "Знаем требования вашей отрасли", "и порядок согласований", f'<a class="link" href="industries.html">Выбрать отрасль {AR}</a>')}
+  {sh("Отраслевой опыт", "Выберите отрасль,", "чтобы посмотреть проекты и решения", f'<a class="link" href="industries.html">Выбрать отрасль {AR}</a>')}
   <div class="flags-row">{flag("Список и количество отраслей — на согласовании с заказчиком")}</div>
   <div class="g3">{ind_cards}</div></div></section>'''
 
