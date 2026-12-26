@@ -80,7 +80,7 @@ def home():
 
     p = PROJECTS
     pcards = "".join(f'''<a class="hp-proj" href="project.html">{ph("Фото объекта", "height:280px")}
-  <p class="xs">{x["reg"]} · {x["ind"]} · {x["y"]}</p><h3 class="h4">{x["t"]}</h3><p class="s">{x["d"]}</p></a>''' for x in (p[0], p[1], p[3]))
+  <p class="xs">{" · ".join(v for v in (x["reg"], x["ind"], x["y"]) if v)}</p><h3 class="h4">{x["t"]}</h3><p class="s">{x["d"]}</p></a>''' for x in (p[0], p[1], p[3]))
     projects = f'''<section><div class="container">
   {sh("Проекты", "Выполненные проекты", "", f'<a class="link" href="projects.html">Все проекты {AR}</a>')}
   <div class="g3" style="row-gap:48px">{pcards}</div></div></section>'''
